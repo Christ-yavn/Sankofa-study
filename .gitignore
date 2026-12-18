@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Build outputs
+dist/
+build/
+*.egg-info/
+
+# Local databases & caches
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.db
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local non-runtime documents
+docs/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

@@ -1,0 +1,71 @@
+{
+  "fx_fcfa_per_usd": 600,
+  "scales": [
+    {
+      "scale": 1000,
+      "scale_label": "1 000",
+      "proprietary_cloud": {
+        "cost_per_student_usd": 28.0,
+        "cost_per_student_fcfa": 16800,
+        "total_annual_fcfa": 16800000
+      },
+      "sankofa_standard": {
+        "cost_per_student_usd": 4.55,
+        "cost_per_student_fcfa": 2730,
+        "total_annual_fcfa": 2730000,
+        "savings_vs_cloud_pct": 83.8
+      },
+      "sankofa_crisis_minus_80": {
+        "cost_per_student_usd": 0.49,
+        "cost_per_student_fcfa": 294,
+        "total_annual_fcfa": 294000,
+        "reduction_vs_standard_pct": 89.2,
+        "continuity_strategy_fr": "100 % PWA hors-ligne + moteur mathématique et socratique local + mutualisation sur 1 mini-PC/Raspberry Pi par lycée (synchronisation locale et cache partagé)."
+      }
+    },
+    {
+      "scale": 100000,
+      "scale_label": "100 000",
+      "proprietary_cloud": {
+        "cost_per_student_usd": 24.0,
+        "cost_per_student_fcfa": 14400,
+        "total_annual_fcfa": 1440000000
+      },
+      "sankofa_standard": {
+        "cost_per_student_usd": 0.85,
+        "cost_per_student_fcfa": 509,
+        "total_annual_fcfa": 50900000,
+        "savings_vs_cloud_pct": 96.5
+      },
+      "sankofa_crisis_minus_80": {
+        "cost_per_student_usd": 0.14,
+        "cost_per_student_fcfa": 86,
+        "total_annual_fcfa": 8600000,
+        "reduction_vs_standard_pct": 83.1,
+        "continuity_strategy_fr": "100 % PWA hors-ligne + moteur mathématique et socratique local + mutualisation sur 1 mini-PC/Raspberry Pi par lycée (synchronisation locale et cache partagé)."
+      }
+    },
+    {
+      "scale": 1000000,
+      "scale_label": "1 000 000",
+      "proprietary_cloud": {
+        "cost_per_student_usd": 21.0,
+        "cost_per_student_fcfa": 12600,
+        "total_annual_fcfa": 12600000000
+      },
+      "sankofa_standard": {
+        "cost_per_student_usd": 0.83,
+        "cost_per_student_fcfa": 499,
+        "total_annual_fcfa": 499000000,
+        "savings_vs_cloud_pct": 96.0
+      },
+      "sankofa_crisis_minus_80": {
+        "cost_per_student_usd": 0.14,
+        "cost_per_student_fcfa": 84,
+        "total_annual_fcfa": 84000000,
+        "reduction_vs_standard_pct": 83.1,
+        "continuity_strategy_fr": "100 % PWA hors-ligne + moteur mathématique et socratique local + mutualisation sur 1 mini-PC/Raspberry Pi par lycée (synchronisation locale et cache partagé)."
+      }
+    }
+  ]
+}

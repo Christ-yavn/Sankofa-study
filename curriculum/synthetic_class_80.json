@@ -1,0 +1,3629 @@
+{
+  "metadata": {
+    "dataset_name": "Sankofa Study 1ère D — Classe Synthétique 80 Élèves",
+    "is_synthetic": true,
+    "seed": 42,
+    "student_count": 80,
+    "pii_policy": "STRICT_ZERO_PII_MINORS_PROTECTED",
+    "zone_distribution": {
+      "urbain": 44,
+      "rural": 36
+    },
+    "dropout_risk_distribution": {
+      "high": 11,
+      "medium": 28,
+      "low": 41
+    }
+  },
+  "students": [
+    {
+      "student_id": "SYNTHETIC_STUDENT_001",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "urbain",
+      "archetype": "progressing",
+      "sessions_last_14d": 6,
+      "mean_mastery": 0.5366,
+      "dropout_risk": "medium",
+      "risk_signals": [
+        "fragilite_combinaisons_equiprobabilite"
+      ],
+      "recommended_remediation_node": "L5_V3",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 5.3,
+          "beta": 4.7,
+          "p_mastery": 0.53
+        },
+        "L2_V2": {
+          "alpha": 4.12,
+          "beta": 3.88,
+          "p_mastery": 0.515
+        },
+        "L2_V3": {
+          "alpha": 9.42,
+          "beta": 6.58,
+          "p_mastery": 0.5887
+        },
+        "L5_V1": {
+          "alpha": 8.26,
+          "beta": 5.74,
+          "p_mastery": 0.59
+        },
+        "L5_V2": {
+          "alpha": 6.07,
+          "beta": 5.93,
+          "p_mastery": 0.5058
+        },
+        "L5_V3": {
+          "alpha": 3.43,
+          "beta": 3.57,
+          "p_mastery": 0.49
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_002",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "urbain",
+      "archetype": "progressing",
+      "sessions_last_14d": 9,
+      "mean_mastery": 0.4751,
+      "dropout_risk": "medium",
+      "risk_signals": [
+        "fragilite_combinaisons_equiprobabilite"
+      ],
+      "recommended_remediation_node": "L5_V1",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 7.07,
+          "beta": 6.93,
+          "p_mastery": 0.505
+        },
+        "L2_V2": {
+          "alpha": 7.13,
+          "beta": 8.87,
+          "p_mastery": 0.4456
+        },
+        "L2_V3": {
+          "alpha": 6.12,
+          "beta": 5.88,
+          "p_mastery": 0.51
+        },
+        "L5_V1": {
+          "alpha": 6.49,
+          "beta": 8.51,
+          "p_mastery": 0.4327
+        },
+        "L5_V2": {
+          "alpha": 2.63,
+          "beta": 3.37,
+          "p_mastery": 0.4383
+        },
+        "L5_V3": {
+          "alpha": 4.15,
+          "beta": 3.85,
+          "p_mastery": 0.5188
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_003",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "urbain",
+      "archetype": "solid",
+      "sessions_last_14d": 4,
+      "mean_mastery": 0.7051,
+      "dropout_risk": "low",
+      "risk_signals": [],
+      "recommended_remediation_node": "L2_V3",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 7.88,
+          "beta": 3.12,
+          "p_mastery": 0.7164
+        },
+        "L2_V2": {
+          "alpha": 8.04,
+          "beta": 3.96,
+          "p_mastery": 0.67
+        },
+        "L2_V3": {
+          "alpha": 7.22,
+          "beta": 3.78,
+          "p_mastery": 0.6564
+        },
+        "L5_V1": {
+          "alpha": 4.43,
+          "beta": 1.57,
+          "p_mastery": 0.7383
+        },
+        "L5_V2": {
+          "alpha": 10.87,
+          "beta": 3.13,
+          "p_mastery": 0.7764
+        },
+        "L5_V3": {
+          "alpha": 8.08,
+          "beta": 3.92,
+          "p_mastery": 0.6733
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_004",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "urbain",
+      "archetype": "progressing",
+      "sessions_last_14d": 9,
+      "mean_mastery": 0.6143,
+      "dropout_risk": "low",
+      "risk_signals": [],
+      "recommended_remediation_node": "L5_V1",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 9.29,
+          "beta": 5.71,
+          "p_mastery": 0.6193
+        },
+        "L2_V2": {
+          "alpha": 7.21,
+          "beta": 3.79,
+          "p_mastery": 0.6555
+        },
+        "L2_V3": {
+          "alpha": 4.32,
+          "beta": 2.68,
+          "p_mastery": 0.6171
+        },
+        "L5_V1": {
+          "alpha": 4.78,
+          "beta": 4.22,
+          "p_mastery": 0.5311
+        },
+        "L5_V2": {
+          "alpha": 4.3,
+          "beta": 2.7,
+          "p_mastery": 0.6143
+        },
+        "L5_V3": {
+          "alpha": 4.54,
+          "beta": 2.46,
+          "p_mastery": 0.6486
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_005",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "urbain",
+      "archetype": "progressing",
+      "sessions_last_14d": 6,
+      "mean_mastery": 0.4971,
+      "dropout_risk": "medium",
+      "risk_signals": [
+        "fragilite_combinaisons_equiprobabilite"
+      ],
+      "recommended_remediation_node": "L2_V3",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 5.73,
+          "beta": 5.27,
+          "p_mastery": 0.5209
+        },
+        "L2_V2": {
+          "alpha": 4.99,
+          "beta": 6.01,
+          "p_mastery": 0.4536
+        },
+        "L2_V3": {
+          "alpha": 4.43,
+          "beta": 5.57,
+          "p_mastery": 0.443
+        },
+        "L5_V1": {
+          "alpha": 8.35,
+          "beta": 7.65,
+          "p_mastery": 0.5219
+        },
+        "L5_V2": {
+          "alpha": 7.98,
+          "beta": 7.02,
+          "p_mastery": 0.532
+        },
+        "L5_V3": {
+          "alpha": 7.16,
+          "beta": 6.84,
+          "p_mastery": 0.5114
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_006",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "urbain",
+      "archetype": "solid",
+      "sessions_last_14d": 12,
+      "mean_mastery": 0.7222,
+      "dropout_risk": "low",
+      "risk_signals": [],
+      "recommended_remediation_node": "L5_V1",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 11.35,
+          "beta": 4.65,
+          "p_mastery": 0.7094
+        },
+        "L2_V2": {
+          "alpha": 6.68,
+          "beta": 2.32,
+          "p_mastery": 0.7422
+        },
+        "L2_V3": {
+          "alpha": 4.51,
+          "beta": 1.49,
+          "p_mastery": 0.7517
+        },
+        "L5_V1": {
+          "alpha": 4.07,
+          "beta": 1.93,
+          "p_mastery": 0.6783
+        },
+        "L5_V2": {
+          "alpha": 9.03,
+          "beta": 2.97,
+          "p_mastery": 0.7525
+        },
+        "L5_V3": {
+          "alpha": 6.29,
+          "beta": 2.71,
+          "p_mastery": 0.6989
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_007",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "urbain",
+      "archetype": "at_risk_dropout",
+      "sessions_last_14d": 1,
+      "mean_mastery": 0.3147,
+      "dropout_risk": "high",
+      "risk_signals": [
+        "faible_maitrise_prerequis",
+        "inactivite_recente"
+      ],
+      "recommended_remediation_node": "L5_V1",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 5.15,
+          "beta": 10.85,
+          "p_mastery": 0.3219
+        },
+        "L2_V2": {
+          "alpha": 5.26,
+          "beta": 10.74,
+          "p_mastery": 0.3287
+        },
+        "L2_V3": {
+          "alpha": 3.24,
+          "beta": 6.76,
+          "p_mastery": 0.324
+        },
+        "L5_V1": {
+          "alpha": 3.83,
+          "beta": 10.17,
+          "p_mastery": 0.2736
+        },
+        "L5_V2": {
+          "alpha": 4.83,
+          "beta": 10.17,
+          "p_mastery": 0.322
+        },
+        "L5_V3": {
+          "alpha": 4.77,
+          "beta": 10.23,
+          "p_mastery": 0.318
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_008",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "urbain",
+      "archetype": "progressing",
+      "sessions_last_14d": 9,
+      "mean_mastery": 0.5634,
+      "dropout_risk": "medium",
+      "risk_signals": [
+        "fragilite_combinaisons_equiprobabilite"
+      ],
+      "recommended_remediation_node": "L5_V1",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 4.75,
+          "beta": 3.25,
+          "p_mastery": 0.5938
+        },
+        "L2_V2": {
+          "alpha": 3.92,
+          "beta": 3.08,
+          "p_mastery": 0.56
+        },
+        "L2_V3": {
+          "alpha": 4.13,
+          "beta": 2.87,
+          "p_mastery": 0.59
+        },
+        "L5_V1": {
+          "alpha": 3.94,
+          "beta": 4.06,
+          "p_mastery": 0.4925
+        },
+        "L5_V2": {
+          "alpha": 6.92,
+          "beta": 5.08,
+          "p_mastery": 0.5767
+        },
+        "L5_V3": {
+          "alpha": 6.81,
+          "beta": 5.19,
+          "p_mastery": 0.5675
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_009",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "urbain",
+      "archetype": "solid",
+      "sessions_last_14d": 9,
+      "mean_mastery": 0.8391,
+      "dropout_risk": "low",
+      "risk_signals": [],
+      "recommended_remediation_node": "L5_V3",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 8.17,
+          "beta": 1.83,
+          "p_mastery": 0.817
+        },
+        "L2_V2": {
+          "alpha": 5.34,
+          "beta": 1.0,
+          "p_mastery": 0.8423
+        },
+        "L2_V3": {
+          "alpha": 5.95,
+          "beta": 1.05,
+          "p_mastery": 0.85
+        },
+        "L5_V1": {
+          "alpha": 11.91,
+          "beta": 2.09,
+          "p_mastery": 0.8507
+        },
+        "L5_V2": {
+          "alpha": 13.82,
+          "beta": 2.18,
+          "p_mastery": 0.8638
+        },
+        "L5_V3": {
+          "alpha": 8.11,
+          "beta": 1.89,
+          "p_mastery": 0.811
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_010",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "urbain",
+      "archetype": "progressing",
+      "sessions_last_14d": 8,
+      "mean_mastery": 0.4809,
+      "dropout_risk": "medium",
+      "risk_signals": [
+        "fragilite_combinaisons_equiprobabilite"
+      ],
+      "recommended_remediation_node": "L2_V1",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 4.02,
+          "beta": 5.98,
+          "p_mastery": 0.402
+        },
+        "L2_V2": {
+          "alpha": 4.03,
+          "beta": 3.97,
+          "p_mastery": 0.5038
+        },
+        "L2_V3": {
+          "alpha": 3.2,
+          "beta": 3.8,
+          "p_mastery": 0.4571
+        },
+        "L5_V1": {
+          "alpha": 5.16,
+          "beta": 4.84,
+          "p_mastery": 0.516
+        },
+        "L5_V2": {
+          "alpha": 7.2,
+          "beta": 6.8,
+          "p_mastery": 0.5143
+        },
+        "L5_V3": {
+          "alpha": 3.94,
+          "beta": 4.06,
+          "p_mastery": 0.4925
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_011",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "urbain",
+      "archetype": "progressing",
+      "sessions_last_14d": 12,
+      "mean_mastery": 0.6311,
+      "dropout_risk": "low",
+      "risk_signals": [],
+      "recommended_remediation_node": "L5_V1",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 8.87,
+          "beta": 5.13,
+          "p_mastery": 0.6336
+        },
+        "L2_V2": {
+          "alpha": 10.4,
+          "beta": 4.6,
+          "p_mastery": 0.6933
+        },
+        "L2_V3": {
+          "alpha": 3.69,
+          "beta": 2.31,
+          "p_mastery": 0.615
+        },
+        "L5_V1": {
+          "alpha": 6.39,
+          "beta": 4.61,
+          "p_mastery": 0.5809
+        },
+        "L5_V2": {
+          "alpha": 6.73,
+          "beta": 3.27,
+          "p_mastery": 0.673
+        },
+        "L5_V3": {
+          "alpha": 5.32,
+          "beta": 3.68,
+          "p_mastery": 0.5911
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_012",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "urbain",
+      "archetype": "solid",
+      "sessions_last_14d": 6,
+      "mean_mastery": 0.8807,
+      "dropout_risk": "low",
+      "risk_signals": [],
+      "recommended_remediation_node": "L5_V2",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 10.92,
+          "beta": 2.08,
+          "p_mastery": 0.84
+        },
+        "L2_V2": {
+          "alpha": 12.77,
+          "beta": 1.23,
+          "p_mastery": 0.9121
+        },
+        "L2_V3": {
+          "alpha": 7.39,
+          "beta": 1.0,
+          "p_mastery": 0.8808
+        },
+        "L5_V1": {
+          "alpha": 12.7,
+          "beta": 1.3,
+          "p_mastery": 0.9071
+        },
+        "L5_V2": {
+          "alpha": 11.57,
+          "beta": 2.43,
+          "p_mastery": 0.8264
+        },
+        "L5_V3": {
+          "alpha": 11.15,
+          "beta": 1.0,
+          "p_mastery": 0.9177
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_013",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "urbain",
+      "archetype": "progressing",
+      "sessions_last_14d": 3,
+      "mean_mastery": 0.6978,
+      "dropout_risk": "low",
+      "risk_signals": [],
+      "recommended_remediation_node": "L5_V3",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 6.37,
+          "beta": 2.63,
+          "p_mastery": 0.7078
+        },
+        "L2_V2": {
+          "alpha": 8.65,
+          "beta": 3.35,
+          "p_mastery": 0.7208
+        },
+        "L2_V3": {
+          "alpha": 12.32,
+          "beta": 3.68,
+          "p_mastery": 0.77
+        },
+        "L5_V1": {
+          "alpha": 9.38,
+          "beta": 4.62,
+          "p_mastery": 0.67
+        },
+        "L5_V2": {
+          "alpha": 6.02,
+          "beta": 2.98,
+          "p_mastery": 0.6689
+        },
+        "L5_V3": {
+          "alpha": 7.14,
+          "beta": 3.86,
+          "p_mastery": 0.6491
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_014",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "urbain",
+      "archetype": "at_risk_dropout",
+      "sessions_last_14d": 0,
+      "mean_mastery": 0.2282,
+      "dropout_risk": "high",
+      "risk_signals": [
+        "faible_maitrise_prerequis",
+        "inactivite_recente"
+      ],
+      "recommended_remediation_node": "L2_V3",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 2.32,
+          "beta": 6.68,
+          "p_mastery": 0.2578
+        },
+        "L2_V2": {
+          "alpha": 3.07,
+          "beta": 12.93,
+          "p_mastery": 0.1919
+        },
+        "L2_V3": {
+          "alpha": 1.27,
+          "beta": 5.73,
+          "p_mastery": 0.1814
+        },
+        "L5_V1": {
+          "alpha": 3.49,
+          "beta": 7.51,
+          "p_mastery": 0.3173
+        },
+        "L5_V2": {
+          "alpha": 1.96,
+          "beta": 7.04,
+          "p_mastery": 0.2178
+        },
+        "L5_V3": {
+          "alpha": 2.64,
+          "beta": 10.36,
+          "p_mastery": 0.2031
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_015",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "urbain",
+      "archetype": "solid",
+      "sessions_last_14d": 3,
+      "mean_mastery": 0.8246,
+      "dropout_risk": "low",
+      "risk_signals": [],
+      "recommended_remediation_node": "L5_V1",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 12.6,
+          "beta": 2.4,
+          "p_mastery": 0.84
+        },
+        "L2_V2": {
+          "alpha": 7.5,
+          "beta": 1.5,
+          "p_mastery": 0.8333
+        },
+        "L2_V3": {
+          "alpha": 10.38,
+          "beta": 1.62,
+          "p_mastery": 0.865
+        },
+        "L5_V1": {
+          "alpha": 5.39,
+          "beta": 1.61,
+          "p_mastery": 0.77
+        },
+        "L5_V2": {
+          "alpha": 9.1,
+          "beta": 1.9,
+          "p_mastery": 0.8273
+        },
+        "L5_V3": {
+          "alpha": 10.56,
+          "beta": 2.44,
+          "p_mastery": 0.8123
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_016",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "urbain",
+      "archetype": "progressing",
+      "sessions_last_14d": 10,
+      "mean_mastery": 0.6144,
+      "dropout_risk": "low",
+      "risk_signals": [],
+      "recommended_remediation_node": "L2_V2",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 4.71,
+          "beta": 2.29,
+          "p_mastery": 0.6729
+        },
+        "L2_V2": {
+          "alpha": 6.24,
+          "beta": 4.76,
+          "p_mastery": 0.5673
+        },
+        "L2_V3": {
+          "alpha": 4.6,
+          "beta": 2.4,
+          "p_mastery": 0.6571
+        },
+        "L5_V1": {
+          "alpha": 5.12,
+          "beta": 3.88,
+          "p_mastery": 0.5689
+        },
+        "L5_V2": {
+          "alpha": 4.92,
+          "beta": 3.08,
+          "p_mastery": 0.615
+        },
+        "L5_V3": {
+          "alpha": 6.05,
+          "beta": 3.95,
+          "p_mastery": 0.605
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_017",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "urbain",
+      "archetype": "progressing",
+      "sessions_last_14d": 10,
+      "mean_mastery": 0.5453,
+      "dropout_risk": "medium",
+      "risk_signals": [
+        "fragilite_combinaisons_equiprobabilite"
+      ],
+      "recommended_remediation_node": "L5_V3",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 7.2,
+          "beta": 5.8,
+          "p_mastery": 0.5538
+        },
+        "L2_V2": {
+          "alpha": 8.01,
+          "beta": 5.99,
+          "p_mastery": 0.5721
+        },
+        "L2_V3": {
+          "alpha": 7.42,
+          "beta": 8.58,
+          "p_mastery": 0.4637
+        },
+        "L5_V1": {
+          "alpha": 3.65,
+          "beta": 2.35,
+          "p_mastery": 0.6083
+        },
+        "L5_V2": {
+          "alpha": 5.52,
+          "beta": 3.48,
+          "p_mastery": 0.6133
+        },
+        "L5_V3": {
+          "alpha": 5.99,
+          "beta": 7.01,
+          "p_mastery": 0.4608
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_018",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "urbain",
+      "archetype": "solid",
+      "sessions_last_14d": 5,
+      "mean_mastery": 0.7386,
+      "dropout_risk": "low",
+      "risk_signals": [],
+      "recommended_remediation_node": "L2_V2",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 4.34,
+          "beta": 1.66,
+          "p_mastery": 0.7233
+        },
+        "L2_V2": {
+          "alpha": 4.03,
+          "beta": 1.97,
+          "p_mastery": 0.6717
+        },
+        "L2_V3": {
+          "alpha": 7.88,
+          "beta": 2.12,
+          "p_mastery": 0.788
+        },
+        "L5_V1": {
+          "alpha": 10.13,
+          "beta": 2.87,
+          "p_mastery": 0.7792
+        },
+        "L5_V2": {
+          "alpha": 9.88,
+          "beta": 4.12,
+          "p_mastery": 0.7057
+        },
+        "L5_V3": {
+          "alpha": 9.93,
+          "beta": 3.07,
+          "p_mastery": 0.7638
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_019",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "urbain",
+      "archetype": "progressing",
+      "sessions_last_14d": 4,
+      "mean_mastery": 0.4174,
+      "dropout_risk": "medium",
+      "risk_signals": [
+        "fragilite_combinaisons_equiprobabilite"
+      ],
+      "recommended_remediation_node": "L5_V3",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 2.64,
+          "beta": 3.36,
+          "p_mastery": 0.44
+        },
+        "L2_V2": {
+          "alpha": 6.52,
+          "beta": 7.48,
+          "p_mastery": 0.4657
+        },
+        "L2_V3": {
+          "alpha": 4.29,
+          "beta": 6.71,
+          "p_mastery": 0.39
+        },
+        "L5_V1": {
+          "alpha": 5.84,
+          "beta": 9.16,
+          "p_mastery": 0.3893
+        },
+        "L5_V2": {
+          "alpha": 6.1,
+          "beta": 7.9,
+          "p_mastery": 0.4357
+        },
+        "L5_V3": {
+          "alpha": 5.37,
+          "beta": 8.63,
+          "p_mastery": 0.3836
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_020",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "urbain",
+      "archetype": "progressing",
+      "sessions_last_14d": 12,
+      "mean_mastery": 0.594,
+      "dropout_risk": "low",
+      "risk_signals": [],
+      "recommended_remediation_node": "L5_V2",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 4.14,
+          "beta": 2.86,
+          "p_mastery": 0.5914
+        },
+        "L2_V2": {
+          "alpha": 5.78,
+          "beta": 3.22,
+          "p_mastery": 0.6422
+        },
+        "L2_V3": {
+          "alpha": 9.19,
+          "beta": 5.81,
+          "p_mastery": 0.6127
+        },
+        "L5_V1": {
+          "alpha": 8.81,
+          "beta": 6.19,
+          "p_mastery": 0.5873
+        },
+        "L5_V2": {
+          "alpha": 3.77,
+          "beta": 3.23,
+          "p_mastery": 0.5386
+        },
+        "L5_V3": {
+          "alpha": 8.88,
+          "beta": 6.12,
+          "p_mastery": 0.592
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_021",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "urbain",
+      "archetype": "at_risk_dropout",
+      "sessions_last_14d": 0,
+      "mean_mastery": 0.2999,
+      "dropout_risk": "high",
+      "risk_signals": [
+        "faible_maitrise_prerequis",
+        "inactivite_recente"
+      ],
+      "recommended_remediation_node": "L5_V1",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 3.1,
+          "beta": 5.9,
+          "p_mastery": 0.3444
+        },
+        "L2_V2": {
+          "alpha": 3.74,
+          "beta": 7.26,
+          "p_mastery": 0.34
+        },
+        "L2_V3": {
+          "alpha": 3.24,
+          "beta": 8.76,
+          "p_mastery": 0.27
+        },
+        "L5_V1": {
+          "alpha": 4.04,
+          "beta": 11.96,
+          "p_mastery": 0.2525
+        },
+        "L5_V2": {
+          "alpha": 2.81,
+          "beta": 8.19,
+          "p_mastery": 0.2555
+        },
+        "L5_V3": {
+          "alpha": 2.36,
+          "beta": 4.64,
+          "p_mastery": 0.3371
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_022",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "urbain",
+      "archetype": "progressing",
+      "sessions_last_14d": 11,
+      "mean_mastery": 0.5823,
+      "dropout_risk": "low",
+      "risk_signals": [],
+      "recommended_remediation_node": "L2_V2",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 4.33,
+          "beta": 2.67,
+          "p_mastery": 0.6186
+        },
+        "L2_V2": {
+          "alpha": 4.63,
+          "beta": 4.37,
+          "p_mastery": 0.5144
+        },
+        "L2_V3": {
+          "alpha": 4.44,
+          "beta": 3.56,
+          "p_mastery": 0.555
+        },
+        "L5_V1": {
+          "alpha": 4.36,
+          "beta": 2.64,
+          "p_mastery": 0.6229
+        },
+        "L5_V2": {
+          "alpha": 7.09,
+          "beta": 3.91,
+          "p_mastery": 0.6445
+        },
+        "L5_V3": {
+          "alpha": 7.0,
+          "beta": 6.0,
+          "p_mastery": 0.5385
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_023",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "urbain",
+      "archetype": "progressing",
+      "sessions_last_14d": 11,
+      "mean_mastery": 0.6522,
+      "dropout_risk": "low",
+      "risk_signals": [],
+      "recommended_remediation_node": "L5_V3",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 10.06,
+          "beta": 5.94,
+          "p_mastery": 0.6288
+        },
+        "L2_V2": {
+          "alpha": 9.95,
+          "beta": 6.05,
+          "p_mastery": 0.6219
+        },
+        "L2_V3": {
+          "alpha": 6.66,
+          "beta": 3.34,
+          "p_mastery": 0.666
+        },
+        "L5_V1": {
+          "alpha": 4.79,
+          "beta": 2.21,
+          "p_mastery": 0.6843
+        },
+        "L5_V2": {
+          "alpha": 5.62,
+          "beta": 2.38,
+          "p_mastery": 0.7025
+        },
+        "L5_V3": {
+          "alpha": 4.27,
+          "beta": 2.73,
+          "p_mastery": 0.61
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_024",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "urbain",
+      "archetype": "solid",
+      "sessions_last_14d": 7,
+      "mean_mastery": 0.7231,
+      "dropout_risk": "low",
+      "risk_signals": [],
+      "recommended_remediation_node": "L5_V3",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 6.24,
+          "beta": 2.76,
+          "p_mastery": 0.6933
+        },
+        "L2_V2": {
+          "alpha": 6.64,
+          "beta": 2.36,
+          "p_mastery": 0.7378
+        },
+        "L2_V3": {
+          "alpha": 7.45,
+          "beta": 2.55,
+          "p_mastery": 0.745
+        },
+        "L5_V1": {
+          "alpha": 7.16,
+          "beta": 2.84,
+          "p_mastery": 0.716
+        },
+        "L5_V2": {
+          "alpha": 4.64,
+          "beta": 1.36,
+          "p_mastery": 0.7733
+        },
+        "L5_V3": {
+          "alpha": 8.08,
+          "beta": 3.92,
+          "p_mastery": 0.6733
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_025",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "urbain",
+      "archetype": "progressing",
+      "sessions_last_14d": 11,
+      "mean_mastery": 0.4123,
+      "dropout_risk": "medium",
+      "risk_signals": [
+        "fragilite_combinaisons_equiprobabilite"
+      ],
+      "recommended_remediation_node": "L5_V3",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 3.35,
+          "beta": 4.65,
+          "p_mastery": 0.4188
+        },
+        "L2_V2": {
+          "alpha": 4.46,
+          "beta": 5.54,
+          "p_mastery": 0.446
+        },
+        "L2_V3": {
+          "alpha": 4.91,
+          "beta": 8.09,
+          "p_mastery": 0.3777
+        },
+        "L5_V1": {
+          "alpha": 5.28,
+          "beta": 6.72,
+          "p_mastery": 0.44
+        },
+        "L5_V2": {
+          "alpha": 3.08,
+          "beta": 3.92,
+          "p_mastery": 0.44
+        },
+        "L5_V3": {
+          "alpha": 2.81,
+          "beta": 5.19,
+          "p_mastery": 0.3513
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_026",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "urbain",
+      "archetype": "progressing",
+      "sessions_last_14d": 4,
+      "mean_mastery": 0.4262,
+      "dropout_risk": "medium",
+      "risk_signals": [
+        "fragilite_combinaisons_equiprobabilite"
+      ],
+      "recommended_remediation_node": "L2_V3",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 5.89,
+          "beta": 8.11,
+          "p_mastery": 0.4207
+        },
+        "L2_V2": {
+          "alpha": 2.95,
+          "beta": 5.05,
+          "p_mastery": 0.3688
+        },
+        "L2_V3": {
+          "alpha": 3.71,
+          "beta": 7.29,
+          "p_mastery": 0.3373
+        },
+        "L5_V1": {
+          "alpha": 2.84,
+          "beta": 3.16,
+          "p_mastery": 0.4733
+        },
+        "L5_V2": {
+          "alpha": 4.53,
+          "beta": 4.47,
+          "p_mastery": 0.5033
+        },
+        "L5_V3": {
+          "alpha": 7.26,
+          "beta": 8.74,
+          "p_mastery": 0.4537
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_027",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "urbain",
+      "archetype": "solid",
+      "sessions_last_14d": 9,
+      "mean_mastery": 0.8182,
+      "dropout_risk": "low",
+      "risk_signals": [],
+      "recommended_remediation_node": "L5_V3",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 9.31,
+          "beta": 2.69,
+          "p_mastery": 0.7758
+        },
+        "L2_V2": {
+          "alpha": 6.75,
+          "beta": 1.25,
+          "p_mastery": 0.8438
+        },
+        "L2_V3": {
+          "alpha": 7.69,
+          "beta": 1.31,
+          "p_mastery": 0.8544
+        },
+        "L5_V1": {
+          "alpha": 6.76,
+          "beta": 1.24,
+          "p_mastery": 0.845
+        },
+        "L5_V2": {
+          "alpha": 5.09,
+          "beta": 1.0,
+          "p_mastery": 0.8358
+        },
+        "L5_V3": {
+          "alpha": 8.3,
+          "beta": 2.7,
+          "p_mastery": 0.7545
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_028",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "urbain",
+      "archetype": "at_risk_dropout",
+      "sessions_last_14d": 0,
+      "mean_mastery": 0.3394,
+      "dropout_risk": "high",
+      "risk_signals": [
+        "faible_maitrise_prerequis",
+        "inactivite_recente"
+      ],
+      "recommended_remediation_node": "L5_V3",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 3.47,
+          "beta": 5.53,
+          "p_mastery": 0.3856
+        },
+        "L2_V2": {
+          "alpha": 2.25,
+          "beta": 4.75,
+          "p_mastery": 0.3214
+        },
+        "L2_V3": {
+          "alpha": 1.93,
+          "beta": 4.07,
+          "p_mastery": 0.3217
+        },
+        "L5_V1": {
+          "alpha": 3.58,
+          "beta": 5.42,
+          "p_mastery": 0.3978
+        },
+        "L5_V2": {
+          "alpha": 4.07,
+          "beta": 8.93,
+          "p_mastery": 0.3131
+        },
+        "L5_V3": {
+          "alpha": 2.67,
+          "beta": 6.33,
+          "p_mastery": 0.2967
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_029",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "urbain",
+      "archetype": "progressing",
+      "sessions_last_14d": 4,
+      "mean_mastery": 0.4022,
+      "dropout_risk": "medium",
+      "risk_signals": [
+        "fragilite_combinaisons_equiprobabilite"
+      ],
+      "recommended_remediation_node": "L2_V2",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 4.33,
+          "beta": 6.67,
+          "p_mastery": 0.3936
+        },
+        "L2_V2": {
+          "alpha": 2.61,
+          "beta": 4.39,
+          "p_mastery": 0.3729
+        },
+        "L2_V3": {
+          "alpha": 4.77,
+          "beta": 5.23,
+          "p_mastery": 0.477
+        },
+        "L5_V1": {
+          "alpha": 5.3,
+          "beta": 8.7,
+          "p_mastery": 0.3786
+        },
+        "L5_V2": {
+          "alpha": 5.43,
+          "beta": 8.57,
+          "p_mastery": 0.3879
+        },
+        "L5_V3": {
+          "alpha": 2.42,
+          "beta": 3.58,
+          "p_mastery": 0.4033
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_030",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "urbain",
+      "archetype": "solid",
+      "sessions_last_14d": 6,
+      "mean_mastery": 0.8431,
+      "dropout_risk": "low",
+      "risk_signals": [],
+      "recommended_remediation_node": "L5_V3",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 12.74,
+          "beta": 2.26,
+          "p_mastery": 0.8493
+        },
+        "L2_V2": {
+          "alpha": 9.34,
+          "beta": 1.0,
+          "p_mastery": 0.9033
+        },
+        "L2_V3": {
+          "alpha": 12.01,
+          "beta": 2.99,
+          "p_mastery": 0.8007
+        },
+        "L5_V1": {
+          "alpha": 9.51,
+          "beta": 1.49,
+          "p_mastery": 0.8645
+        },
+        "L5_V2": {
+          "alpha": 11.96,
+          "beta": 2.04,
+          "p_mastery": 0.8543
+        },
+        "L5_V3": {
+          "alpha": 11.8,
+          "beta": 3.2,
+          "p_mastery": 0.7867
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_031",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "urbain",
+      "archetype": "progressing",
+      "sessions_last_14d": 8,
+      "mean_mastery": 0.4986,
+      "dropout_risk": "medium",
+      "risk_signals": [
+        "fragilite_combinaisons_equiprobabilite"
+      ],
+      "recommended_remediation_node": "L5_V2",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 3.15,
+          "beta": 2.85,
+          "p_mastery": 0.525
+        },
+        "L2_V2": {
+          "alpha": 7.15,
+          "beta": 6.85,
+          "p_mastery": 0.5107
+        },
+        "L2_V3": {
+          "alpha": 8.54,
+          "beta": 7.46,
+          "p_mastery": 0.5337
+        },
+        "L5_V1": {
+          "alpha": 5.46,
+          "beta": 6.54,
+          "p_mastery": 0.455
+        },
+        "L5_V2": {
+          "alpha": 6.71,
+          "beta": 9.29,
+          "p_mastery": 0.4194
+        },
+        "L5_V3": {
+          "alpha": 8.22,
+          "beta": 6.78,
+          "p_mastery": 0.548
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_032",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "urbain",
+      "archetype": "progressing",
+      "sessions_last_14d": 5,
+      "mean_mastery": 0.5672,
+      "dropout_risk": "medium",
+      "risk_signals": [
+        "fragilite_combinaisons_equiprobabilite"
+      ],
+      "recommended_remediation_node": "L5_V2",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 5.5,
+          "beta": 4.5,
+          "p_mastery": 0.55
+        },
+        "L2_V2": {
+          "alpha": 9.12,
+          "beta": 6.88,
+          "p_mastery": 0.57
+        },
+        "L2_V3": {
+          "alpha": 6.72,
+          "beta": 5.28,
+          "p_mastery": 0.56
+        },
+        "L5_V1": {
+          "alpha": 8.49,
+          "beta": 5.51,
+          "p_mastery": 0.6064
+        },
+        "L5_V2": {
+          "alpha": 6.3,
+          "beta": 5.7,
+          "p_mastery": 0.525
+        },
+        "L5_V3": {
+          "alpha": 7.1,
+          "beta": 4.9,
+          "p_mastery": 0.5917
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_033",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "urbain",
+      "archetype": "solid",
+      "sessions_last_14d": 6,
+      "mean_mastery": 0.8286,
+      "dropout_risk": "low",
+      "risk_signals": [],
+      "recommended_remediation_node": "L2_V3",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 11.17,
+          "beta": 2.83,
+          "p_mastery": 0.7979
+        },
+        "L2_V2": {
+          "alpha": 8.59,
+          "beta": 1.41,
+          "p_mastery": 0.859
+        },
+        "L2_V3": {
+          "alpha": 9.46,
+          "beta": 2.54,
+          "p_mastery": 0.7883
+        },
+        "L5_V1": {
+          "alpha": 13.02,
+          "beta": 1.98,
+          "p_mastery": 0.868
+        },
+        "L5_V2": {
+          "alpha": 11.05,
+          "beta": 1.95,
+          "p_mastery": 0.85
+        },
+        "L5_V3": {
+          "alpha": 12.93,
+          "beta": 3.07,
+          "p_mastery": 0.8081
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_034",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "urbain",
+      "archetype": "progressing",
+      "sessions_last_14d": 6,
+      "mean_mastery": 0.6058,
+      "dropout_risk": "low",
+      "risk_signals": [],
+      "recommended_remediation_node": "L2_V3",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 4.83,
+          "beta": 3.17,
+          "p_mastery": 0.6038
+        },
+        "L2_V2": {
+          "alpha": 6.06,
+          "beta": 3.94,
+          "p_mastery": 0.606
+        },
+        "L2_V3": {
+          "alpha": 9.34,
+          "beta": 6.66,
+          "p_mastery": 0.5837
+        },
+        "L5_V1": {
+          "alpha": 4.2,
+          "beta": 2.8,
+          "p_mastery": 0.6
+        },
+        "L5_V2": {
+          "alpha": 5.68,
+          "beta": 3.32,
+          "p_mastery": 0.6311
+        },
+        "L5_V3": {
+          "alpha": 5.49,
+          "beta": 3.51,
+          "p_mastery": 0.61
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_035",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "urbain",
+      "archetype": "at_risk_dropout",
+      "sessions_last_14d": 0,
+      "mean_mastery": 0.1801,
+      "dropout_risk": "high",
+      "risk_signals": [
+        "faible_maitrise_prerequis",
+        "inactivite_recente"
+      ],
+      "recommended_remediation_node": "L2_V1",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 1.99,
+          "beta": 11.01,
+          "p_mastery": 0.1531
+        },
+        "L2_V2": {
+          "alpha": 1.36,
+          "beta": 5.64,
+          "p_mastery": 0.1943
+        },
+        "L2_V3": {
+          "alpha": 2.9,
+          "beta": 13.1,
+          "p_mastery": 0.1812
+        },
+        "L5_V1": {
+          "alpha": 2.41,
+          "beta": 9.59,
+          "p_mastery": 0.2008
+        },
+        "L5_V2": {
+          "alpha": 1.7,
+          "beta": 7.3,
+          "p_mastery": 0.1889
+        },
+        "L5_V3": {
+          "alpha": 1.0,
+          "beta": 5.17,
+          "p_mastery": 0.1621
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_036",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "urbain",
+      "archetype": "solid",
+      "sessions_last_14d": 12,
+      "mean_mastery": 0.833,
+      "dropout_risk": "low",
+      "risk_signals": [],
+      "recommended_remediation_node": "L2_V3",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 11.51,
+          "beta": 2.49,
+          "p_mastery": 0.8221
+        },
+        "L2_V2": {
+          "alpha": 11.61,
+          "beta": 2.39,
+          "p_mastery": 0.8293
+        },
+        "L2_V3": {
+          "alpha": 5.58,
+          "beta": 1.42,
+          "p_mastery": 0.7971
+        },
+        "L5_V1": {
+          "alpha": 10.79,
+          "beta": 2.21,
+          "p_mastery": 0.83
+        },
+        "L5_V2": {
+          "alpha": 12.1,
+          "beta": 1.9,
+          "p_mastery": 0.8643
+        },
+        "L5_V3": {
+          "alpha": 11.12,
+          "beta": 1.88,
+          "p_mastery": 0.8554
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_037",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "urbain",
+      "archetype": "progressing",
+      "sessions_last_14d": 11,
+      "mean_mastery": 0.694,
+      "dropout_risk": "low",
+      "risk_signals": [],
+      "recommended_remediation_node": "L5_V2",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 8.36,
+          "beta": 3.64,
+          "p_mastery": 0.6967
+        },
+        "L2_V2": {
+          "alpha": 10.09,
+          "beta": 3.91,
+          "p_mastery": 0.7207
+        },
+        "L2_V3": {
+          "alpha": 5.32,
+          "beta": 2.68,
+          "p_mastery": 0.665
+        },
+        "L5_V1": {
+          "alpha": 9.27,
+          "beta": 3.73,
+          "p_mastery": 0.7131
+        },
+        "L5_V2": {
+          "alpha": 5.98,
+          "beta": 3.02,
+          "p_mastery": 0.6644
+        },
+        "L5_V3": {
+          "alpha": 7.04,
+          "beta": 2.96,
+          "p_mastery": 0.704
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_038",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "urbain",
+      "archetype": "progressing",
+      "sessions_last_14d": 6,
+      "mean_mastery": 0.4761,
+      "dropout_risk": "medium",
+      "risk_signals": [
+        "fragilite_combinaisons_equiprobabilite"
+      ],
+      "recommended_remediation_node": "L5_V2",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 6.75,
+          "beta": 6.25,
+          "p_mastery": 0.5192
+        },
+        "L2_V2": {
+          "alpha": 4.64,
+          "beta": 5.36,
+          "p_mastery": 0.464
+        },
+        "L2_V3": {
+          "alpha": 5.21,
+          "beta": 5.79,
+          "p_mastery": 0.4736
+        },
+        "L5_V1": {
+          "alpha": 6.82,
+          "beta": 7.18,
+          "p_mastery": 0.4871
+        },
+        "L5_V2": {
+          "alpha": 3.64,
+          "beta": 4.36,
+          "p_mastery": 0.455
+        },
+        "L5_V3": {
+          "alpha": 3.66,
+          "beta": 4.34,
+          "p_mastery": 0.4575
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_039",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "urbain",
+      "archetype": "solid",
+      "sessions_last_14d": 9,
+      "mean_mastery": 0.7015,
+      "dropout_risk": "low",
+      "risk_signals": [],
+      "recommended_remediation_node": "L2_V3",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 9.68,
+          "beta": 4.32,
+          "p_mastery": 0.6914
+        },
+        "L2_V2": {
+          "alpha": 4.12,
+          "beta": 1.88,
+          "p_mastery": 0.6867
+        },
+        "L2_V3": {
+          "alpha": 7.73,
+          "beta": 4.27,
+          "p_mastery": 0.6442
+        },
+        "L5_V1": {
+          "alpha": 10.1,
+          "beta": 4.9,
+          "p_mastery": 0.6733
+        },
+        "L5_V2": {
+          "alpha": 4.55,
+          "beta": 1.45,
+          "p_mastery": 0.7583
+        },
+        "L5_V3": {
+          "alpha": 11.33,
+          "beta": 3.67,
+          "p_mastery": 0.7553
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_040",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "urbain",
+      "archetype": "progressing",
+      "sessions_last_14d": 9,
+      "mean_mastery": 0.6016,
+      "dropout_risk": "low",
+      "risk_signals": [],
+      "recommended_remediation_node": "L5_V3",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 6.16,
+          "beta": 3.84,
+          "p_mastery": 0.616
+        },
+        "L2_V2": {
+          "alpha": 7.49,
+          "beta": 4.51,
+          "p_mastery": 0.6242
+        },
+        "L2_V3": {
+          "alpha": 8.29,
+          "beta": 5.71,
+          "p_mastery": 0.5921
+        },
+        "L5_V1": {
+          "alpha": 5.7,
+          "beta": 3.3,
+          "p_mastery": 0.6333
+        },
+        "L5_V2": {
+          "alpha": 5.86,
+          "beta": 4.14,
+          "p_mastery": 0.586
+        },
+        "L5_V3": {
+          "alpha": 3.35,
+          "beta": 2.65,
+          "p_mastery": 0.5583
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_041",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "urbain",
+      "archetype": "progressing",
+      "sessions_last_14d": 9,
+      "mean_mastery": 0.5413,
+      "dropout_risk": "medium",
+      "risk_signals": [
+        "fragilite_combinaisons_equiprobabilite"
+      ],
+      "recommended_remediation_node": "L5_V3",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 6.51,
+          "beta": 5.49,
+          "p_mastery": 0.5425
+        },
+        "L2_V2": {
+          "alpha": 7.31,
+          "beta": 5.69,
+          "p_mastery": 0.5623
+        },
+        "L2_V3": {
+          "alpha": 8.99,
+          "beta": 6.01,
+          "p_mastery": 0.5993
+        },
+        "L5_V1": {
+          "alpha": 6.45,
+          "beta": 5.55,
+          "p_mastery": 0.5375
+        },
+        "L5_V2": {
+          "alpha": 8.64,
+          "beta": 7.36,
+          "p_mastery": 0.54
+        },
+        "L5_V3": {
+          "alpha": 7.46,
+          "beta": 8.54,
+          "p_mastery": 0.4662
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_042",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "urbain",
+      "archetype": "at_risk_dropout",
+      "sessions_last_14d": 1,
+      "mean_mastery": 0.1661,
+      "dropout_risk": "high",
+      "risk_signals": [
+        "faible_maitrise_prerequis",
+        "inactivite_recente"
+      ],
+      "recommended_remediation_node": "L5_V3",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 1.25,
+          "beta": 4.75,
+          "p_mastery": 0.2083
+        },
+        "L2_V2": {
+          "alpha": 1.85,
+          "beta": 9.15,
+          "p_mastery": 0.1682
+        },
+        "L2_V3": {
+          "alpha": 1.64,
+          "beta": 9.36,
+          "p_mastery": 0.1491
+        },
+        "L5_V1": {
+          "alpha": 2.03,
+          "beta": 9.97,
+          "p_mastery": 0.1692
+        },
+        "L5_V2": {
+          "alpha": 1.92,
+          "beta": 10.08,
+          "p_mastery": 0.16
+        },
+        "L5_V3": {
+          "alpha": 1.0,
+          "beta": 6.04,
+          "p_mastery": 0.142
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_043",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "urbain",
+      "archetype": "progressing",
+      "sessions_last_14d": 5,
+      "mean_mastery": 0.438,
+      "dropout_risk": "medium",
+      "risk_signals": [
+        "fragilite_combinaisons_equiprobabilite"
+      ],
+      "recommended_remediation_node": "L5_V1",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 4.85,
+          "beta": 6.15,
+          "p_mastery": 0.4409
+        },
+        "L2_V2": {
+          "alpha": 2.73,
+          "beta": 4.27,
+          "p_mastery": 0.39
+        },
+        "L2_V3": {
+          "alpha": 7.44,
+          "beta": 8.56,
+          "p_mastery": 0.465
+        },
+        "L5_V1": {
+          "alpha": 2.08,
+          "beta": 3.92,
+          "p_mastery": 0.3467
+        },
+        "L5_V2": {
+          "alpha": 4.32,
+          "beta": 4.68,
+          "p_mastery": 0.48
+        },
+        "L5_V3": {
+          "alpha": 7.58,
+          "beta": 7.42,
+          "p_mastery": 0.5053
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_044",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "urbain",
+      "archetype": "progressing",
+      "sessions_last_14d": 7,
+      "mean_mastery": 0.5076,
+      "dropout_risk": "medium",
+      "risk_signals": [
+        "fragilite_combinaisons_equiprobabilite"
+      ],
+      "recommended_remediation_node": "L2_V3",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 3.42,
+          "beta": 3.58,
+          "p_mastery": 0.4886
+        },
+        "L2_V2": {
+          "alpha": 4.46,
+          "beta": 4.54,
+          "p_mastery": 0.4956
+        },
+        "L2_V3": {
+          "alpha": 4.82,
+          "beta": 5.18,
+          "p_mastery": 0.482
+        },
+        "L5_V1": {
+          "alpha": 4.24,
+          "beta": 3.76,
+          "p_mastery": 0.53
+        },
+        "L5_V2": {
+          "alpha": 3.6,
+          "beta": 3.4,
+          "p_mastery": 0.5143
+        },
+        "L5_V3": {
+          "alpha": 4.28,
+          "beta": 3.72,
+          "p_mastery": 0.535
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_045",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "rural",
+      "archetype": "solid",
+      "sessions_last_14d": 4,
+      "mean_mastery": 0.6944,
+      "dropout_risk": "low",
+      "risk_signals": [],
+      "recommended_remediation_node": "L5_V2",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 10.97,
+          "beta": 5.03,
+          "p_mastery": 0.6856
+        },
+        "L2_V2": {
+          "alpha": 9.1,
+          "beta": 2.9,
+          "p_mastery": 0.7583
+        },
+        "L2_V3": {
+          "alpha": 6.27,
+          "beta": 2.73,
+          "p_mastery": 0.6967
+        },
+        "L5_V1": {
+          "alpha": 10.32,
+          "beta": 5.68,
+          "p_mastery": 0.645
+        },
+        "L5_V2": {
+          "alpha": 6.41,
+          "beta": 3.59,
+          "p_mastery": 0.641
+        },
+        "L5_V3": {
+          "alpha": 11.1,
+          "beta": 3.9,
+          "p_mastery": 0.74
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_046",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "rural",
+      "archetype": "progressing",
+      "sessions_last_14d": 10,
+      "mean_mastery": 0.5513,
+      "dropout_risk": "medium",
+      "risk_signals": [
+        "fragilite_combinaisons_equiprobabilite"
+      ],
+      "recommended_remediation_node": "L2_V3",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 7.54,
+          "beta": 6.46,
+          "p_mastery": 0.5386
+        },
+        "L2_V2": {
+          "alpha": 6.07,
+          "beta": 4.93,
+          "p_mastery": 0.5518
+        },
+        "L2_V3": {
+          "alpha": 7.96,
+          "beta": 8.04,
+          "p_mastery": 0.4975
+        },
+        "L5_V1": {
+          "alpha": 6.5,
+          "beta": 5.5,
+          "p_mastery": 0.5417
+        },
+        "L5_V2": {
+          "alpha": 4.31,
+          "beta": 2.69,
+          "p_mastery": 0.6157
+        },
+        "L5_V3": {
+          "alpha": 6.19,
+          "beta": 4.81,
+          "p_mastery": 0.5627
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_047",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "rural",
+      "archetype": "progressing",
+      "sessions_last_14d": 7,
+      "mean_mastery": 0.5968,
+      "dropout_risk": "low",
+      "risk_signals": [],
+      "recommended_remediation_node": "L5_V2",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 9.93,
+          "beta": 6.07,
+          "p_mastery": 0.6206
+        },
+        "L2_V2": {
+          "alpha": 7.9,
+          "beta": 6.1,
+          "p_mastery": 0.5643
+        },
+        "L2_V3": {
+          "alpha": 8.19,
+          "beta": 4.81,
+          "p_mastery": 0.63
+        },
+        "L5_V1": {
+          "alpha": 8.63,
+          "beta": 6.37,
+          "p_mastery": 0.5753
+        },
+        "L5_V2": {
+          "alpha": 4.97,
+          "beta": 4.03,
+          "p_mastery": 0.5522
+        },
+        "L5_V3": {
+          "alpha": 4.47,
+          "beta": 2.53,
+          "p_mastery": 0.6386
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_048",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "rural",
+      "archetype": "solid",
+      "sessions_last_14d": 7,
+      "mean_mastery": 0.833,
+      "dropout_risk": "low",
+      "risk_signals": [],
+      "recommended_remediation_node": "L2_V3",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 12.97,
+          "beta": 2.03,
+          "p_mastery": 0.8647
+        },
+        "L2_V2": {
+          "alpha": 9.78,
+          "beta": 1.22,
+          "p_mastery": 0.8891
+        },
+        "L2_V3": {
+          "alpha": 8.73,
+          "beta": 2.27,
+          "p_mastery": 0.7936
+        },
+        "L5_V1": {
+          "alpha": 7.36,
+          "beta": 1.64,
+          "p_mastery": 0.8178
+        },
+        "L5_V2": {
+          "alpha": 8.26,
+          "beta": 1.74,
+          "p_mastery": 0.826
+        },
+        "L5_V3": {
+          "alpha": 12.1,
+          "beta": 2.9,
+          "p_mastery": 0.8067
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_049",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "rural",
+      "archetype": "at_risk_dropout",
+      "sessions_last_14d": 1,
+      "mean_mastery": 0.2661,
+      "dropout_risk": "high",
+      "risk_signals": [
+        "faible_maitrise_prerequis",
+        "inactivite_recente"
+      ],
+      "recommended_remediation_node": "L2_V1",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 1.94,
+          "beta": 7.06,
+          "p_mastery": 0.2156
+        },
+        "L2_V2": {
+          "alpha": 3.46,
+          "beta": 9.54,
+          "p_mastery": 0.2662
+        },
+        "L2_V3": {
+          "alpha": 2.28,
+          "beta": 6.72,
+          "p_mastery": 0.2533
+        },
+        "L5_V1": {
+          "alpha": 4.4,
+          "beta": 11.6,
+          "p_mastery": 0.275
+        },
+        "L5_V2": {
+          "alpha": 3.65,
+          "beta": 9.35,
+          "p_mastery": 0.2808
+        },
+        "L5_V3": {
+          "alpha": 2.14,
+          "beta": 4.86,
+          "p_mastery": 0.3057
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_050",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "rural",
+      "archetype": "progressing",
+      "sessions_last_14d": 6,
+      "mean_mastery": 0.4282,
+      "dropout_risk": "medium",
+      "risk_signals": [
+        "fragilite_combinaisons_equiprobabilite"
+      ],
+      "recommended_remediation_node": "L5_V3",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 6.28,
+          "beta": 8.72,
+          "p_mastery": 0.4187
+        },
+        "L2_V2": {
+          "alpha": 5.68,
+          "beta": 8.32,
+          "p_mastery": 0.4057
+        },
+        "L2_V3": {
+          "alpha": 5.13,
+          "beta": 6.87,
+          "p_mastery": 0.4275
+        },
+        "L5_V1": {
+          "alpha": 7.03,
+          "beta": 6.97,
+          "p_mastery": 0.5021
+        },
+        "L5_V2": {
+          "alpha": 5.49,
+          "beta": 7.51,
+          "p_mastery": 0.4223
+        },
+        "L5_V3": {
+          "alpha": 3.93,
+          "beta": 6.07,
+          "p_mastery": 0.393
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_051",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "rural",
+      "archetype": "solid",
+      "sessions_last_14d": 6,
+      "mean_mastery": 0.6943,
+      "dropout_risk": "low",
+      "risk_signals": [],
+      "recommended_remediation_node": "L2_V3",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 9.12,
+          "beta": 4.88,
+          "p_mastery": 0.6514
+        },
+        "L2_V2": {
+          "alpha": 5.95,
+          "beta": 2.05,
+          "p_mastery": 0.7438
+        },
+        "L2_V3": {
+          "alpha": 8.41,
+          "beta": 4.59,
+          "p_mastery": 0.6469
+        },
+        "L5_V1": {
+          "alpha": 9.91,
+          "beta": 5.09,
+          "p_mastery": 0.6607
+        },
+        "L5_V2": {
+          "alpha": 10.5,
+          "beta": 3.5,
+          "p_mastery": 0.75
+        },
+        "L5_V3": {
+          "alpha": 4.99,
+          "beta": 2.01,
+          "p_mastery": 0.7129
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_052",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "rural",
+      "archetype": "progressing",
+      "sessions_last_14d": 12,
+      "mean_mastery": 0.4525,
+      "dropout_risk": "medium",
+      "risk_signals": [
+        "fragilite_combinaisons_equiprobabilite"
+      ],
+      "recommended_remediation_node": "L2_V2",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 6.41,
+          "beta": 7.59,
+          "p_mastery": 0.4579
+        },
+        "L2_V2": {
+          "alpha": 2.44,
+          "beta": 3.56,
+          "p_mastery": 0.4067
+        },
+        "L2_V3": {
+          "alpha": 7.39,
+          "beta": 6.61,
+          "p_mastery": 0.5279
+        },
+        "L5_V1": {
+          "alpha": 3.35,
+          "beta": 4.65,
+          "p_mastery": 0.4188
+        },
+        "L5_V2": {
+          "alpha": 6.2,
+          "beta": 6.8,
+          "p_mastery": 0.4769
+        },
+        "L5_V3": {
+          "alpha": 2.56,
+          "beta": 3.44,
+          "p_mastery": 0.4267
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_053",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "rural",
+      "archetype": "progressing",
+      "sessions_last_14d": 12,
+      "mean_mastery": 0.4218,
+      "dropout_risk": "medium",
+      "risk_signals": [
+        "fragilite_combinaisons_equiprobabilite"
+      ],
+      "recommended_remediation_node": "L5_V3",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 2.72,
+          "beta": 3.28,
+          "p_mastery": 0.4533
+        },
+        "L2_V2": {
+          "alpha": 5.45,
+          "beta": 7.55,
+          "p_mastery": 0.4192
+        },
+        "L2_V3": {
+          "alpha": 2.71,
+          "beta": 4.29,
+          "p_mastery": 0.3871
+        },
+        "L5_V1": {
+          "alpha": 3.03,
+          "beta": 3.97,
+          "p_mastery": 0.4329
+        },
+        "L5_V2": {
+          "alpha": 7.45,
+          "beta": 8.55,
+          "p_mastery": 0.4656
+        },
+        "L5_V3": {
+          "alpha": 2.98,
+          "beta": 5.02,
+          "p_mastery": 0.3725
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_054",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "rural",
+      "archetype": "solid",
+      "sessions_last_14d": 9,
+      "mean_mastery": 0.8671,
+      "dropout_risk": "low",
+      "risk_signals": [],
+      "recommended_remediation_node": "L5_V1",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 12.02,
+          "beta": 1.98,
+          "p_mastery": 0.8586
+        },
+        "L2_V2": {
+          "alpha": 13.68,
+          "beta": 1.32,
+          "p_mastery": 0.912
+        },
+        "L2_V3": {
+          "alpha": 13.5,
+          "beta": 1.5,
+          "p_mastery": 0.9
+        },
+        "L5_V1": {
+          "alpha": 11.77,
+          "beta": 2.23,
+          "p_mastery": 0.8407
+        },
+        "L5_V2": {
+          "alpha": 11.0,
+          "beta": 2.0,
+          "p_mastery": 0.8462
+        },
+        "L5_V3": {
+          "alpha": 12.68,
+          "beta": 2.32,
+          "p_mastery": 0.8453
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_055",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "rural",
+      "archetype": "progressing",
+      "sessions_last_14d": 9,
+      "mean_mastery": 0.4855,
+      "dropout_risk": "medium",
+      "risk_signals": [
+        "fragilite_combinaisons_equiprobabilite"
+      ],
+      "recommended_remediation_node": "L5_V3",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 3.41,
+          "beta": 3.59,
+          "p_mastery": 0.4871
+        },
+        "L2_V2": {
+          "alpha": 4.93,
+          "beta": 4.07,
+          "p_mastery": 0.5478
+        },
+        "L2_V3": {
+          "alpha": 5.13,
+          "beta": 4.87,
+          "p_mastery": 0.513
+        },
+        "L5_V1": {
+          "alpha": 4.15,
+          "beta": 3.85,
+          "p_mastery": 0.5188
+        },
+        "L5_V2": {
+          "alpha": 6.2,
+          "beta": 7.8,
+          "p_mastery": 0.4429
+        },
+        "L5_V3": {
+          "alpha": 2.42,
+          "beta": 3.58,
+          "p_mastery": 0.4033
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_056",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "rural",
+      "archetype": "at_risk_dropout",
+      "sessions_last_14d": 1,
+      "mean_mastery": 0.2146,
+      "dropout_risk": "high",
+      "risk_signals": [
+        "faible_maitrise_prerequis",
+        "inactivite_recente"
+      ],
+      "recommended_remediation_node": "L5_V1",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 1.86,
+          "beta": 7.14,
+          "p_mastery": 0.2067
+        },
+        "L2_V2": {
+          "alpha": 1.81,
+          "beta": 8.19,
+          "p_mastery": 0.181
+        },
+        "L2_V3": {
+          "alpha": 3.13,
+          "beta": 9.87,
+          "p_mastery": 0.2408
+        },
+        "L5_V1": {
+          "alpha": 1.26,
+          "beta": 7.74,
+          "p_mastery": 0.14
+        },
+        "L5_V2": {
+          "alpha": 4.23,
+          "beta": 11.77,
+          "p_mastery": 0.2644
+        },
+        "L5_V3": {
+          "alpha": 2.29,
+          "beta": 6.71,
+          "p_mastery": 0.2544
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_057",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "rural",
+      "archetype": "solid",
+      "sessions_last_14d": 9,
+      "mean_mastery": 0.68,
+      "dropout_risk": "low",
+      "risk_signals": [],
+      "recommended_remediation_node": "L2_V3",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 6.53,
+          "beta": 3.47,
+          "p_mastery": 0.653
+        },
+        "L2_V2": {
+          "alpha": 5.06,
+          "beta": 1.94,
+          "p_mastery": 0.7229
+        },
+        "L2_V3": {
+          "alpha": 6.19,
+          "beta": 3.81,
+          "p_mastery": 0.619
+        },
+        "L5_V1": {
+          "alpha": 10.57,
+          "beta": 4.43,
+          "p_mastery": 0.7047
+        },
+        "L5_V2": {
+          "alpha": 9.78,
+          "beta": 3.22,
+          "p_mastery": 0.7523
+        },
+        "L5_V3": {
+          "alpha": 6.28,
+          "beta": 3.72,
+          "p_mastery": 0.628
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_058",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "rural",
+      "archetype": "progressing",
+      "sessions_last_14d": 12,
+      "mean_mastery": 0.6429,
+      "dropout_risk": "low",
+      "risk_signals": [],
+      "recommended_remediation_node": "L5_V2",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 4.51,
+          "beta": 2.49,
+          "p_mastery": 0.6443
+        },
+        "L2_V2": {
+          "alpha": 7.87,
+          "beta": 4.13,
+          "p_mastery": 0.6558
+        },
+        "L2_V3": {
+          "alpha": 10.21,
+          "beta": 4.79,
+          "p_mastery": 0.6807
+        },
+        "L5_V1": {
+          "alpha": 4.22,
+          "beta": 2.78,
+          "p_mastery": 0.6029
+        },
+        "L5_V2": {
+          "alpha": 9.37,
+          "beta": 6.63,
+          "p_mastery": 0.5856
+        },
+        "L5_V3": {
+          "alpha": 10.32,
+          "beta": 4.68,
+          "p_mastery": 0.688
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_059",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "rural",
+      "archetype": "progressing",
+      "sessions_last_14d": 4,
+      "mean_mastery": 0.6121,
+      "dropout_risk": "low",
+      "risk_signals": [],
+      "recommended_remediation_node": "L5_V2",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 6.41,
+          "beta": 3.59,
+          "p_mastery": 0.641
+        },
+        "L2_V2": {
+          "alpha": 5.1,
+          "beta": 2.9,
+          "p_mastery": 0.6375
+        },
+        "L2_V3": {
+          "alpha": 9.92,
+          "beta": 6.08,
+          "p_mastery": 0.62
+        },
+        "L5_V1": {
+          "alpha": 6.16,
+          "beta": 3.84,
+          "p_mastery": 0.616
+        },
+        "L5_V2": {
+          "alpha": 8.52,
+          "beta": 6.48,
+          "p_mastery": 0.568
+        },
+        "L5_V3": {
+          "alpha": 7.67,
+          "beta": 5.33,
+          "p_mastery": 0.59
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_060",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "rural",
+      "archetype": "solid",
+      "sessions_last_14d": 8,
+      "mean_mastery": 0.7557,
+      "dropout_risk": "low",
+      "risk_signals": [],
+      "recommended_remediation_node": "L5_V3",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 5.21,
+          "beta": 1.79,
+          "p_mastery": 0.7443
+        },
+        "L2_V2": {
+          "alpha": 8.89,
+          "beta": 2.11,
+          "p_mastery": 0.8082
+        },
+        "L2_V3": {
+          "alpha": 9.81,
+          "beta": 3.19,
+          "p_mastery": 0.7546
+        },
+        "L5_V1": {
+          "alpha": 8.81,
+          "beta": 3.19,
+          "p_mastery": 0.7342
+        },
+        "L5_V2": {
+          "alpha": 11.18,
+          "beta": 2.82,
+          "p_mastery": 0.7986
+        },
+        "L5_V3": {
+          "alpha": 4.86,
+          "beta": 2.14,
+          "p_mastery": 0.6943
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_061",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "rural",
+      "archetype": "progressing",
+      "sessions_last_14d": 10,
+      "mean_mastery": 0.5143,
+      "dropout_risk": "medium",
+      "risk_signals": [
+        "fragilite_combinaisons_equiprobabilite"
+      ],
+      "recommended_remediation_node": "L5_V2",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 7.38,
+          "beta": 6.62,
+          "p_mastery": 0.5271
+        },
+        "L2_V2": {
+          "alpha": 3.34,
+          "beta": 2.66,
+          "p_mastery": 0.5567
+        },
+        "L2_V3": {
+          "alpha": 7.54,
+          "beta": 6.46,
+          "p_mastery": 0.5386
+        },
+        "L5_V1": {
+          "alpha": 3.04,
+          "beta": 2.96,
+          "p_mastery": 0.5067
+        },
+        "L5_V2": {
+          "alpha": 4.95,
+          "beta": 6.05,
+          "p_mastery": 0.45
+        },
+        "L5_V3": {
+          "alpha": 6.59,
+          "beta": 6.41,
+          "p_mastery": 0.5069
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_062",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "rural",
+      "archetype": "progressing",
+      "sessions_last_14d": 9,
+      "mean_mastery": 0.6103,
+      "dropout_risk": "low",
+      "risk_signals": [],
+      "recommended_remediation_node": "L2_V3",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 6.22,
+          "beta": 3.78,
+          "p_mastery": 0.622
+        },
+        "L2_V2": {
+          "alpha": 7.86,
+          "beta": 5.14,
+          "p_mastery": 0.6046
+        },
+        "L2_V3": {
+          "alpha": 8.79,
+          "beta": 7.21,
+          "p_mastery": 0.5494
+        },
+        "L5_V1": {
+          "alpha": 5.64,
+          "beta": 3.36,
+          "p_mastery": 0.6267
+        },
+        "L5_V2": {
+          "alpha": 6.49,
+          "beta": 3.51,
+          "p_mastery": 0.649
+        },
+        "L5_V3": {
+          "alpha": 8.54,
+          "beta": 5.46,
+          "p_mastery": 0.61
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_063",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "rural",
+      "archetype": "at_risk_dropout",
+      "sessions_last_14d": 1,
+      "mean_mastery": 0.2294,
+      "dropout_risk": "high",
+      "risk_signals": [
+        "faible_maitrise_prerequis",
+        "inactivite_recente"
+      ],
+      "recommended_remediation_node": "L5_V3",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 2.83,
+          "beta": 10.17,
+          "p_mastery": 0.2177
+        },
+        "L2_V2": {
+          "alpha": 4.14,
+          "beta": 11.86,
+          "p_mastery": 0.2587
+        },
+        "L2_V3": {
+          "alpha": 3.27,
+          "beta": 9.73,
+          "p_mastery": 0.2515
+        },
+        "L5_V1": {
+          "alpha": 2.68,
+          "beta": 7.32,
+          "p_mastery": 0.268
+        },
+        "L5_V2": {
+          "alpha": 2.02,
+          "beta": 7.98,
+          "p_mastery": 0.202
+        },
+        "L5_V3": {
+          "alpha": 2.32,
+          "beta": 10.68,
+          "p_mastery": 0.1785
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_064",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "rural",
+      "archetype": "progressing",
+      "sessions_last_14d": 7,
+      "mean_mastery": 0.458,
+      "dropout_risk": "medium",
+      "risk_signals": [
+        "fragilite_combinaisons_equiprobabilite"
+      ],
+      "recommended_remediation_node": "L5_V3",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 6.66,
+          "beta": 8.34,
+          "p_mastery": 0.444
+        },
+        "L2_V2": {
+          "alpha": 3.59,
+          "beta": 4.41,
+          "p_mastery": 0.4487
+        },
+        "L2_V3": {
+          "alpha": 5.06,
+          "beta": 4.94,
+          "p_mastery": 0.506
+        },
+        "L5_V1": {
+          "alpha": 5.9,
+          "beta": 6.1,
+          "p_mastery": 0.4917
+        },
+        "L5_V2": {
+          "alpha": 6.08,
+          "beta": 7.92,
+          "p_mastery": 0.4343
+        },
+        "L5_V3": {
+          "alpha": 2.54,
+          "beta": 3.46,
+          "p_mastery": 0.4233
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_065",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "rural",
+      "archetype": "progressing",
+      "sessions_last_14d": 6,
+      "mean_mastery": 0.5691,
+      "dropout_risk": "medium",
+      "risk_signals": [
+        "fragilite_combinaisons_equiprobabilite"
+      ],
+      "recommended_remediation_node": "L5_V1",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 9.28,
+          "beta": 6.72,
+          "p_mastery": 0.58
+        },
+        "L2_V2": {
+          "alpha": 4.55,
+          "beta": 3.45,
+          "p_mastery": 0.5687
+        },
+        "L2_V3": {
+          "alpha": 7.26,
+          "beta": 5.74,
+          "p_mastery": 0.5585
+        },
+        "L5_V1": {
+          "alpha": 7.59,
+          "beta": 6.41,
+          "p_mastery": 0.5421
+        },
+        "L5_V2": {
+          "alpha": 7.22,
+          "beta": 4.78,
+          "p_mastery": 0.6017
+        },
+        "L5_V3": {
+          "alpha": 6.2,
+          "beta": 4.8,
+          "p_mastery": 0.5636
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_066",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "rural",
+      "archetype": "solid",
+      "sessions_last_14d": 3,
+      "mean_mastery": 0.8754,
+      "dropout_risk": "low",
+      "risk_signals": [],
+      "recommended_remediation_node": "L2_V2",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 10.5,
+          "beta": 1.5,
+          "p_mastery": 0.875
+        },
+        "L2_V2": {
+          "alpha": 10.46,
+          "beta": 2.54,
+          "p_mastery": 0.8046
+        },
+        "L2_V3": {
+          "alpha": 10.7,
+          "beta": 1.3,
+          "p_mastery": 0.8917
+        },
+        "L5_V1": {
+          "alpha": 13.44,
+          "beta": 2.56,
+          "p_mastery": 0.84
+        },
+        "L5_V2": {
+          "alpha": 14.64,
+          "beta": 1.36,
+          "p_mastery": 0.915
+        },
+        "L5_V3": {
+          "alpha": 12.48,
+          "beta": 1.0,
+          "p_mastery": 0.9258
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_067",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "rural",
+      "archetype": "progressing",
+      "sessions_last_14d": 10,
+      "mean_mastery": 0.384,
+      "dropout_risk": "medium",
+      "risk_signals": [
+        "fragilite_combinaisons_equiprobabilite"
+      ],
+      "recommended_remediation_node": "L5_V1",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 2.67,
+          "beta": 4.33,
+          "p_mastery": 0.3814
+        },
+        "L2_V2": {
+          "alpha": 5.82,
+          "beta": 7.18,
+          "p_mastery": 0.4477
+        },
+        "L2_V3": {
+          "alpha": 4.44,
+          "beta": 8.56,
+          "p_mastery": 0.3415
+        },
+        "L5_V1": {
+          "alpha": 2.63,
+          "beta": 5.37,
+          "p_mastery": 0.3287
+        },
+        "L5_V2": {
+          "alpha": 5.74,
+          "beta": 10.26,
+          "p_mastery": 0.3588
+        },
+        "L5_V3": {
+          "alpha": 3.12,
+          "beta": 3.88,
+          "p_mastery": 0.4457
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_068",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "rural",
+      "archetype": "progressing",
+      "sessions_last_14d": 12,
+      "mean_mastery": 0.6498,
+      "dropout_risk": "low",
+      "risk_signals": [],
+      "recommended_remediation_node": "L5_V1",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 7.61,
+          "beta": 4.39,
+          "p_mastery": 0.6342
+        },
+        "L2_V2": {
+          "alpha": 7.11,
+          "beta": 3.89,
+          "p_mastery": 0.6464
+        },
+        "L2_V3": {
+          "alpha": 9.55,
+          "beta": 4.45,
+          "p_mastery": 0.6821
+        },
+        "L5_V1": {
+          "alpha": 6.67,
+          "beta": 4.33,
+          "p_mastery": 0.6064
+        },
+        "L5_V2": {
+          "alpha": 8.25,
+          "beta": 4.75,
+          "p_mastery": 0.6346
+        },
+        "L5_V3": {
+          "alpha": 4.17,
+          "beta": 1.83,
+          "p_mastery": 0.695
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_069",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "rural",
+      "archetype": "solid",
+      "sessions_last_14d": 8,
+      "mean_mastery": 0.7358,
+      "dropout_risk": "low",
+      "risk_signals": [],
+      "recommended_remediation_node": "L5_V2",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 6.54,
+          "beta": 2.46,
+          "p_mastery": 0.7267
+        },
+        "L2_V2": {
+          "alpha": 8.82,
+          "beta": 3.18,
+          "p_mastery": 0.735
+        },
+        "L2_V3": {
+          "alpha": 12.39,
+          "beta": 3.61,
+          "p_mastery": 0.7744
+        },
+        "L5_V1": {
+          "alpha": 5.11,
+          "beta": 1.89,
+          "p_mastery": 0.73
+        },
+        "L5_V2": {
+          "alpha": 6.87,
+          "beta": 3.13,
+          "p_mastery": 0.687
+        },
+        "L5_V3": {
+          "alpha": 4.57,
+          "beta": 1.43,
+          "p_mastery": 0.7617
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_070",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "rural",
+      "archetype": "at_risk_dropout",
+      "sessions_last_14d": 1,
+      "mean_mastery": 0.2878,
+      "dropout_risk": "high",
+      "risk_signals": [
+        "faible_maitrise_prerequis",
+        "inactivite_recente"
+      ],
+      "recommended_remediation_node": "L5_V1",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 2.39,
+          "beta": 5.61,
+          "p_mastery": 0.2988
+        },
+        "L2_V2": {
+          "alpha": 3.13,
+          "beta": 8.87,
+          "p_mastery": 0.2608
+        },
+        "L2_V3": {
+          "alpha": 2.42,
+          "beta": 5.58,
+          "p_mastery": 0.3025
+        },
+        "L5_V1": {
+          "alpha": 1.67,
+          "beta": 5.33,
+          "p_mastery": 0.2386
+        },
+        "L5_V2": {
+          "alpha": 3.63,
+          "beta": 8.37,
+          "p_mastery": 0.3025
+        },
+        "L5_V3": {
+          "alpha": 2.91,
+          "beta": 6.09,
+          "p_mastery": 0.3233
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_071",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "rural",
+      "archetype": "progressing",
+      "sessions_last_14d": 12,
+      "mean_mastery": 0.647,
+      "dropout_risk": "low",
+      "risk_signals": [],
+      "recommended_remediation_node": "L2_V3",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 6.53,
+          "beta": 3.47,
+          "p_mastery": 0.653
+        },
+        "L2_V2": {
+          "alpha": 10.31,
+          "beta": 5.69,
+          "p_mastery": 0.6444
+        },
+        "L2_V3": {
+          "alpha": 7.41,
+          "beta": 5.59,
+          "p_mastery": 0.57
+        },
+        "L5_V1": {
+          "alpha": 11.41,
+          "beta": 4.59,
+          "p_mastery": 0.7131
+        },
+        "L5_V2": {
+          "alpha": 4.73,
+          "beta": 2.27,
+          "p_mastery": 0.6757
+        },
+        "L5_V3": {
+          "alpha": 6.88,
+          "beta": 4.12,
+          "p_mastery": 0.6255
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_072",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "rural",
+      "archetype": "solid",
+      "sessions_last_14d": 3,
+      "mean_mastery": 0.722,
+      "dropout_risk": "low",
+      "risk_signals": [],
+      "recommended_remediation_node": "L5_V1",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 9.42,
+          "beta": 3.58,
+          "p_mastery": 0.7246
+        },
+        "L2_V2": {
+          "alpha": 6.87,
+          "beta": 2.13,
+          "p_mastery": 0.7633
+        },
+        "L2_V3": {
+          "alpha": 10.38,
+          "beta": 2.62,
+          "p_mastery": 0.7985
+        },
+        "L5_V1": {
+          "alpha": 7.87,
+          "beta": 4.13,
+          "p_mastery": 0.6558
+        },
+        "L5_V2": {
+          "alpha": 10.51,
+          "beta": 4.49,
+          "p_mastery": 0.7007
+        },
+        "L5_V3": {
+          "alpha": 6.89,
+          "beta": 3.11,
+          "p_mastery": 0.689
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_073",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "rural",
+      "archetype": "progressing",
+      "sessions_last_14d": 6,
+      "mean_mastery": 0.6792,
+      "dropout_risk": "low",
+      "risk_signals": [],
+      "recommended_remediation_node": "L2_V1",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 9.2,
+          "beta": 5.8,
+          "p_mastery": 0.6133
+        },
+        "L2_V2": {
+          "alpha": 4.09,
+          "beta": 1.91,
+          "p_mastery": 0.6817
+        },
+        "L2_V3": {
+          "alpha": 9.2,
+          "beta": 3.8,
+          "p_mastery": 0.7077
+        },
+        "L5_V1": {
+          "alpha": 6.95,
+          "beta": 3.05,
+          "p_mastery": 0.695
+        },
+        "L5_V2": {
+          "alpha": 6.21,
+          "beta": 2.79,
+          "p_mastery": 0.69
+        },
+        "L5_V3": {
+          "alpha": 7.56,
+          "beta": 3.44,
+          "p_mastery": 0.6873
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_074",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "rural",
+      "archetype": "progressing",
+      "sessions_last_14d": 4,
+      "mean_mastery": 0.5954,
+      "dropout_risk": "low",
+      "risk_signals": [],
+      "recommended_remediation_node": "L2_V1",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 9.33,
+          "beta": 6.67,
+          "p_mastery": 0.5831
+        },
+        "L2_V2": {
+          "alpha": 4.77,
+          "beta": 3.23,
+          "p_mastery": 0.5962
+        },
+        "L2_V3": {
+          "alpha": 9.46,
+          "beta": 6.54,
+          "p_mastery": 0.5913
+        },
+        "L5_V1": {
+          "alpha": 5.94,
+          "beta": 4.06,
+          "p_mastery": 0.594
+        },
+        "L5_V2": {
+          "alpha": 3.7,
+          "beta": 2.3,
+          "p_mastery": 0.6167
+        },
+        "L5_V3": {
+          "alpha": 4.73,
+          "beta": 3.27,
+          "p_mastery": 0.5913
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_075",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "rural",
+      "archetype": "solid",
+      "sessions_last_14d": 7,
+      "mean_mastery": 0.873,
+      "dropout_risk": "low",
+      "risk_signals": [],
+      "recommended_remediation_node": "L2_V2",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 7.73,
+          "beta": 1.27,
+          "p_mastery": 0.8589
+        },
+        "L2_V2": {
+          "alpha": 11.21,
+          "beta": 2.79,
+          "p_mastery": 0.8007
+        },
+        "L2_V3": {
+          "alpha": 9.94,
+          "beta": 1.06,
+          "p_mastery": 0.9036
+        },
+        "L5_V1": {
+          "alpha": 8.49,
+          "beta": 1.51,
+          "p_mastery": 0.849
+        },
+        "L5_V2": {
+          "alpha": 9.1,
+          "beta": 1.0,
+          "p_mastery": 0.901
+        },
+        "L5_V3": {
+          "alpha": 12.35,
+          "beta": 1.0,
+          "p_mastery": 0.9251
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_076",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "rural",
+      "archetype": "progressing",
+      "sessions_last_14d": 4,
+      "mean_mastery": 0.5673,
+      "dropout_risk": "medium",
+      "risk_signals": [
+        "fragilite_combinaisons_equiprobabilite"
+      ],
+      "recommended_remediation_node": "L2_V2",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 3.85,
+          "beta": 3.15,
+          "p_mastery": 0.55
+        },
+        "L2_V2": {
+          "alpha": 4.61,
+          "beta": 4.39,
+          "p_mastery": 0.5122
+        },
+        "L2_V3": {
+          "alpha": 9.87,
+          "beta": 6.13,
+          "p_mastery": 0.6169
+        },
+        "L5_V1": {
+          "alpha": 8.91,
+          "beta": 5.09,
+          "p_mastery": 0.6364
+        },
+        "L5_V2": {
+          "alpha": 6.86,
+          "beta": 5.14,
+          "p_mastery": 0.5717
+        },
+        "L5_V3": {
+          "alpha": 7.23,
+          "beta": 6.77,
+          "p_mastery": 0.5164
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_077",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "rural",
+      "archetype": "at_risk_dropout",
+      "sessions_last_14d": 0,
+      "mean_mastery": 0.2337,
+      "dropout_risk": "high",
+      "risk_signals": [
+        "faible_maitrise_prerequis",
+        "inactivite_recente"
+      ],
+      "recommended_remediation_node": "L5_V2",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 3.83,
+          "beta": 11.17,
+          "p_mastery": 0.2553
+        },
+        "L2_V2": {
+          "alpha": 3.54,
+          "beta": 12.46,
+          "p_mastery": 0.2213
+        },
+        "L2_V3": {
+          "alpha": 2.11,
+          "beta": 4.89,
+          "p_mastery": 0.3014
+        },
+        "L5_V1": {
+          "alpha": 3.36,
+          "beta": 9.64,
+          "p_mastery": 0.2585
+        },
+        "L5_V2": {
+          "alpha": 2.31,
+          "beta": 11.69,
+          "p_mastery": 0.165
+        },
+        "L5_V3": {
+          "alpha": 3.01,
+          "beta": 11.99,
+          "p_mastery": 0.2007
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_078",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "rural",
+      "archetype": "solid",
+      "sessions_last_14d": 9,
+      "mean_mastery": 0.7716,
+      "dropout_risk": "low",
+      "risk_signals": [],
+      "recommended_remediation_node": "L5_V2",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 7.89,
+          "beta": 2.11,
+          "p_mastery": 0.789
+        },
+        "L2_V2": {
+          "alpha": 5.68,
+          "beta": 1.32,
+          "p_mastery": 0.8114
+        },
+        "L2_V3": {
+          "alpha": 4.41,
+          "beta": 1.59,
+          "p_mastery": 0.735
+        },
+        "L5_V1": {
+          "alpha": 9.9,
+          "beta": 3.1,
+          "p_mastery": 0.7615
+        },
+        "L5_V2": {
+          "alpha": 6.46,
+          "beta": 2.54,
+          "p_mastery": 0.7178
+        },
+        "L5_V3": {
+          "alpha": 6.52,
+          "beta": 1.48,
+          "p_mastery": 0.815
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_079",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "rural",
+      "archetype": "progressing",
+      "sessions_last_14d": 6,
+      "mean_mastery": 0.5062,
+      "dropout_risk": "medium",
+      "risk_signals": [
+        "fragilite_combinaisons_equiprobabilite"
+      ],
+      "recommended_remediation_node": "L5_V1",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 7.58,
+          "beta": 6.42,
+          "p_mastery": 0.5414
+        },
+        "L2_V2": {
+          "alpha": 4.07,
+          "beta": 3.93,
+          "p_mastery": 0.5088
+        },
+        "L2_V3": {
+          "alpha": 9.19,
+          "beta": 6.81,
+          "p_mastery": 0.5744
+        },
+        "L5_V1": {
+          "alpha": 5.83,
+          "beta": 7.17,
+          "p_mastery": 0.4485
+        },
+        "L5_V2": {
+          "alpha": 5.15,
+          "beta": 4.85,
+          "p_mastery": 0.515
+        },
+        "L5_V3": {
+          "alpha": 4.94,
+          "beta": 6.06,
+          "p_mastery": 0.4491
+        }
+      }
+    },
+    {
+      "student_id": "SYNTHETIC_STUDENT_080",
+      "is_synthetic": true,
+      "classe": "1ère D",
+      "zone": "rural",
+      "archetype": "progressing",
+      "sessions_last_14d": 4,
+      "mean_mastery": 0.5315,
+      "dropout_risk": "medium",
+      "risk_signals": [
+        "fragilite_combinaisons_equiprobabilite"
+      ],
+      "recommended_remediation_node": "L5_V2",
+      "bkt_vectors": {
+        "L2_V1": {
+          "alpha": 3.77,
+          "beta": 3.23,
+          "p_mastery": 0.5386
+        },
+        "L2_V2": {
+          "alpha": 6.47,
+          "beta": 4.53,
+          "p_mastery": 0.5882
+        },
+        "L2_V3": {
+          "alpha": 8.52,
+          "beta": 7.48,
+          "p_mastery": 0.5325
+        },
+        "L5_V1": {
+          "alpha": 6.03,
+          "beta": 5.97,
+          "p_mastery": 0.5025
+        },
+        "L5_V2": {
+          "alpha": 3.26,
+          "beta": 3.74,
+          "p_mastery": 0.4657
+        },
+        "L5_V3": {
+          "alpha": 7.3,
+          "beta": 5.7,
+          "p_mastery": 0.5615
+        }
+      }
+    }
+  ]
+}
