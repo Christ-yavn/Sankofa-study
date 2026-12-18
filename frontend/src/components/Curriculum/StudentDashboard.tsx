@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { ArrowRight, CheckCircle2, Clock, FileText, Play, Search } from 'lucide-react';
 import type { StudentProgressRecord } from '../../db/sankofaDb';
 import type { AuthUser, Chapter } from '../../types/curriculum';
+import { SankofaLogo } from '../Layout/SankofaLogo';
 import { LessonSchemaBanner } from './LessonSchemaBanner';
 
 interface StudentDashboardProps {
@@ -44,17 +45,22 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
       {/* Bandeau d'accueil personnalisé style Kaggle */}
       <section className="kaggle-card p-6 sm:p-7">
         <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
-          <div className="space-y-2">
-            <span className="inline-flex items-center gap-2 rounded-full bg-[#111827] px-3 py-1 text-[11px] font-extrabold text-[#FFD700]">
-              {user?.classe || '1ère D'} · Programme Officiel Mathématiques
-            </span>
-            <h1 className="text-2xl font-extrabold tracking-tight text-[#111827] sm:text-3xl">
-              Bonjour, {user?.display_name || 'Kouadio Christ'}
-            </h1>
-            <p className="max-w-2xl text-sm text-[#4B5563]">
-              Choisis une leçon pour lancer sa vidéo interactive, consulter le cours officiel en PDF
-              ou t&apos;entraîner avec le tuteur socratique.
-            </p>
+          <div className="flex items-start gap-4">
+            <div className="hidden sm:block pt-0.5">
+              <SankofaLogo size="lg" tone="dark" showWordmark={false} />
+            </div>
+            <div className="space-y-2">
+              <span className="inline-flex items-center gap-2 rounded-full bg-[#111827] px-3 py-1 text-[11px] font-extrabold text-[#FFD700]">
+                {user?.classe || '1ère D'} · Programme Officiel Mathématiques
+              </span>
+              <h1 className="text-2xl font-extrabold tracking-tight text-[#111827] sm:text-3xl">
+                Bonjour, {user?.display_name || 'Kouadio Christ'}
+              </h1>
+              <p className="max-w-2xl text-sm text-[#4B5563]">
+                Choisis une leçon pour lancer sa vidéo interactive, consulter le cours officiel en PDF
+                ou t&apos;entraîner avec le tuteur socratique.
+              </p>
+            </div>
           </div>
 
           {/* Progression compacte */}

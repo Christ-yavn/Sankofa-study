@@ -16,9 +16,9 @@ const FORBIDDEN_JARGON = [
 ];
 
 describe('LandingPage, AuthPage & SankofaLogo — Finition Kaggle & Néomorphique', () => {
-  it('rend le logo vectoriel Sankofa Study en Jaune solaire (#FFD700) et Noir graphite (#111827)', () => {
+  it('rend le logo officiel Sankofa Study avec badge Jaune solaire (#FFD700) et Noir graphite (#111827)', () => {
     const html = renderToStaticMarkup(<SankofaLogo size="md" tone="light" showBadge />);
-    expect(html).toContain('<svg');
+    expect(html).toContain('/sankofa-logo.png');
     expect(html).toContain('#FFD700');
     expect(html).toContain('#111827');
     expect(html).toContain('Sankofa Study');

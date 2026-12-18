@@ -13,7 +13,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['sankofa-icon.svg', 'pwa-192x192.svg', 'pwa-512x512.svg'],
+      includeAssets: ['sankofa-logo.png', 'sankofa-logo-banner.png', 'pwa-192x192.png', 'pwa-512x512.png'],
       manifest: {
         name: "Sankofa Study — Tuteur Maths 1ère D (Côte d'Ivoire)",
         short_name: 'Sankofa Study',
@@ -25,20 +25,15 @@ export default defineConfig({
         lang: 'fr',
         icons: [
           {
-            src: 'sankofa-icon.svg',
-            sizes: 'any',
-            type: 'image/svg+xml',
-            purpose: 'any maskable',
-          },
-          {
-            src: 'pwa-192x192.svg',
+            src: 'pwa-192x192.png',
             sizes: '192x192',
-            type: 'image/svg+xml',
+            type: 'image/png',
           },
           {
-            src: 'pwa-512x512.svg',
+            src: 'pwa-512x512.png',
             sizes: '512x512',
-            type: 'image/svg+xml',
+            type: 'image/png',
+            purpose: 'any maskable',
           },
         ],
       },

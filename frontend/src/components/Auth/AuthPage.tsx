@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { ArrowLeft, ArrowRight, Eye, EyeOff, Lock, User } from 'lucide-react';
 import { loginUser, registerUser } from '../../api/client';
 import type { AuthUser } from '../../types/curriculum';
-import { SankofaLogo } from '../Layout/SankofaLogo';
 
 interface AuthPageProps {
   onAuthenticated: (user: AuthUser) => void;
@@ -77,11 +76,13 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onAuthenticated, onBackToLan
 
       {/* Carte Néomorphique centrée */}
       <div className="neo-card relative z-10 w-full max-w-md rounded-[32px] px-6 py-9 sm:px-9 sm:py-11">
-        {/* Badge logo surélevé */}
-        <div className="mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-[26px] neo-logo-badge">
-          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#111827] shadow-md">
-            <SankofaLogo size="md" tone="light" showWordmark={false} />
-          </div>
+        {/* Badge logo officiel surélevé */}
+        <div className="mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-[26px] neo-logo-badge bg-white p-2">
+          <img
+            src="/sankofa-logo.png"
+            alt="Logo Sankofa Study"
+            className="h-full w-full object-contain"
+          />
         </div>
 
         {/* Titre */}
