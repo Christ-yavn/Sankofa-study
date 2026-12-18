@@ -583,3 +583,36 @@ def test_20_asr_ocr_kaggle_payload_normalization(monkeypatch):
     finally:
         settings.kaggle_server_url = prev_url
         settings.kill_switch_active = prev_ks
+
+
+# 21. Protection optionnelle des routes Prof/Admin via TEACHER_API_KEY / X-Teacher-Key
+def test_21_optional_teacher_api_key_guard():
+    prev_teacher_key = settings.teacher_api_key
+    try:
+        settings.teacher_api_key = ""
+        assert client.get("/api/teacher/class-overview").status_code == 200
+        assert client.get("/api/admin/export?format=csv").status_code == 200
+
+        settings.teacher_api_key = "demo-prof-secret"
+        assert client.get("/api/teacher/class-overview").status_code == 401
+        assert client.get("/api/admin/export?format=csv").status_code == 401
+        assert (
+            client.post("/api/admin/kill-switch", json={"enabled": True, "reason": "test"}).status_code
+            == 401
+        )
+        assert (
+            client.get(
+                "/api/teacher/class-overview",
+                headers={"X-Teacher-Key": "demo-prof-secret"},
+            ).status_code
+            == 200
+        )
+        assert (
+            client.get(
+                "/api/admin/export?format=csv",
+                headers={"X-Teacher-Key": "demo-prof-secret"},
+            ).status_code
+            == 200
+        )
+    finally:
+        settings.teacher_api_key = prev_teacher_key

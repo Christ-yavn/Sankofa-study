@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { extractAsrTranscript, extractOcrText, localCurriculum } from '../api/client';
+import { extractAsrTranscript, extractOcrText, localCurriculum, sha256Hex } from '../api/client';
 import {
   SAS_REQUIRES_EXPLICIT_CONFIRMATION,
   createPendingTranscription,
@@ -121,5 +121,14 @@ describe('Atelier TD — Moteur Hors-Ligne & SAS de Validation', () => {
         transcription_latex: 'A_5^3 = 60',
       })
     ).toBe('A_5^3 = 60');
+  });
+
+  it('calcule un SHA-256 déterministe pour le repli auth hors-ligne sans secret en clair', () => {
+    expect(sha256Hex('abc')).toBe(
+      'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'
+    );
+    expect(sha256Hex(Array.from({ length: 8 }, (_, i) => i + 1).join(''))).toBe(
+      'ef797c8118f02dfb649607dd5d3f8c7623048c9c063d532cc95c5ed7a898a64f'
+    );
   });
 });

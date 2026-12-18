@@ -541,11 +541,15 @@ class Storage:
         }
 
     def _ensure_default_real_users(self, conn: sqlite3.Connection) -> None:
-        """Assure l'existence des comptes élèves réels (Kouadio Christ et Amani Pierre, 1ère D) en SQLite."""
+        """Assure l'existence des comptes élèves pré-remplis en SQLite sans mot de passe en clair."""
         now = time.time()
+        default_password_hash = os.getenv(
+            "DEMO_STUDENT_PASSWORD_HASH",
+            "pbkdf2_sha256$0cb4721c2e251f422575a5b940dacb9f$29c9ad23df9624c5b745ec38bde31e18bb32ff1e891cac9b2a80bd4ce25c886b",
+        )
         default_real_students = [
-            ("Kouadio Christ", "STD_KOUADIO_CHRIST", "12345678"),
-            ("Amani Pierre", "STD_AMANI_PIERRE", "12345678"),
+            ("Kouadio Christ", "STD_KOUADIO_CHRIST"),
+            ("Amani Pierre", "STD_AMANI_PIERRE"),
         ]
         initial_bkt = {
             "L2_V1": {"alpha": 2.0, "beta": 2.0, "consecutive_failures": 0, "next_review_days": 1.0},
@@ -555,7 +559,7 @@ class Storage:
             "L5_V2": {"alpha": 2.0, "beta": 2.0, "consecutive_failures": 0, "next_review_days": 1.0},
             "L5_V3": {"alpha": 2.0, "beta": 2.0, "consecutive_failures": 0, "next_review_days": 1.0},
         }
-        for full_name, student_id, pwd in default_real_students:
+        for full_name, student_id in default_real_students:
             existing = conn.execute(
                 "SELECT id FROM users WHERE username = ? COLLATE NOCASE",
                 (full_name,),
@@ -576,7 +580,7 @@ class Storage:
                     INSERT INTO users (username, display_name, password_hash, role, classe, student_id, created_at)
                     VALUES (?, ?, ?, 'STUDENT', '1ère D', ?, ?)
                     """,
-                    (full_name, full_name, hash_password(pwd), student_id, now),
+                    (full_name, full_name, default_password_hash, student_id, now),
                 )
 
     def get_student_node_progress(self, student_id: str) -> dict[str, dict[str, Any]]:

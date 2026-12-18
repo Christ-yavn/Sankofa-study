@@ -12,7 +12,9 @@ services:
       - key: KAGGLE_SERVER_URL
         value: ""
       - key: KAGGLE_API_KEY
-        value: sankofa-secret-2026
+        sync: false
+      - key: TEACHER_API_KEY
+        sync: false
       - key: AI_MODE
         value: AUTO
       - key: CORS_ORIGINS

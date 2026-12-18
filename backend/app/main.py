@@ -4,12 +4,13 @@ from __future__ import annotations
 
 import copy
 import csv
+import hmac
 import io
 import json
 import time
 from typing import Any, Literal
 
-from fastapi import FastAPI, File, Header, HTTPException, Query, UploadFile
+from fastapi import Depends, FastAPI, File, Header, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response
 
@@ -150,6 +151,20 @@ def _get_exercise_or_404(exercise_id: str) -> dict[str, Any]:
         if ex["id"] == exercise_id:
             return ex
     raise HTTPException(status_code=404, detail=f"Exercice introuvable : {exercise_id}")
+
+
+def verify_teacher_api_key(
+    x_teacher_key: str | None = Header(default=None, alias="X-Teacher-Key"),
+) -> None:
+    """Protège les routes Prof/Admin par `X-Teacher-Key` uniquement si `TEACHER_API_KEY` est configurée."""
+    expected = settings.teacher_api_key
+    if not expected:
+        return
+    if not x_teacher_key or not hmac.compare_digest(x_teacher_key, expected):
+        raise HTTPException(
+            status_code=401,
+            detail="Accès professeur/admin protégé : header X-Teacher-Key invalide ou manquant.",
+        )
 
 
 @app.get("/")
@@ -465,7 +480,7 @@ def sync_events(req: SyncEventsRequest) -> dict[str, Any]:
     return merge_crdt_events(get_storage(), req.events)
 
 
-@app.get("/api/teacher/live-activity")
+@app.get("/api/teacher/live-activity", dependencies=[Depends(verify_teacher_api_key)])
 def teacher_live_activity(student_id: str | None = Query(default=None)) -> dict[str, Any]:
     """Suivi temps réel des élèves actifs, de leurs essais TD et des contestations en SQLite."""
     storage = get_storage()
@@ -504,7 +519,7 @@ def teacher_live_activity(student_id: str | None = Query(default=None)) -> dict[
     }
 
 
-@app.post("/api/teacher/contestations/{contestation_id}/resolve")
+@app.post("/api/teacher/contestations/{contestation_id}/resolve", dependencies=[Depends(verify_teacher_api_key)])
 def resolve_student_contestation(
     contestation_id: int, req: ResolveContestationRequest
 ) -> dict[str, Any]:
@@ -521,7 +536,7 @@ def resolve_student_contestation(
     return {"status": "ok", "contestation": updated}
 
 
-@app.post("/api/teacher/students")
+@app.post("/api/teacher/students", dependencies=[Depends(verify_teacher_api_key)])
 def create_teacher_student(req: CreateStudentRequest) -> dict[str, Any]:
     storage = get_storage()
     created = storage.create_active_student(
@@ -532,7 +547,7 @@ def create_teacher_student(req: CreateStudentRequest) -> dict[str, Any]:
     return {"status": "ok", "student": created}
 
 
-@app.get("/api/teacher/class-overview")
+@app.get("/api/teacher/class-overview", dependencies=[Depends(verify_teacher_api_key)])
 def teacher_class_overview() -> dict[str, Any]:
     storage = get_storage()
     students = storage.get_synthetic_class_80()
@@ -561,7 +576,7 @@ def teacher_class_overview() -> dict[str, Any]:
     return overview
 
 
-@app.get("/api/teacher/worksheets/pdf")
+@app.get("/api/teacher/worksheets/pdf", dependencies=[Depends(verify_teacher_api_key)])
 def teacher_worksheets_pdf() -> Response:
     storage = get_storage()
     overview = compute_class_overview(storage.get_synthetic_class_80())
@@ -589,7 +604,7 @@ def student_memo_pdf(student_id: str) -> Response:
     )
 
 
-@app.post("/api/teacher/overrides")
+@app.post("/api/teacher/overrides", dependencies=[Depends(verify_teacher_api_key)])
 def teacher_override(req: TeacherOverrideRequest) -> dict[str, Any]:
     ev = SyncEvent(
         event_id=generate_uuidv7(),
@@ -608,7 +623,7 @@ def teacher_override(req: TeacherOverrideRequest) -> dict[str, Any]:
     return {"status": "ok", "event_id": ev.event_id, "merge_result": res}
 
 
-@app.post("/api/admin/kill-switch")
+@app.post("/api/admin/kill-switch", dependencies=[Depends(verify_teacher_api_key)])
 def toggle_kill_switch(req: KillSwitchRequest) -> dict[str, Any]:
     settings.kill_switch_active = req.enabled
     return {
@@ -619,7 +634,7 @@ def toggle_kill_switch(req: KillSwitchRequest) -> dict[str, Any]:
     }
 
 
-@app.post("/api/admin/simulate-conflict")
+@app.post("/api/admin/simulate-conflict", dependencies=[Depends(verify_teacher_api_key)])
 def simulate_conflict() -> dict[str, Any]:
     """Démonstration en direct du Scénario 6 : conflit CRDT AI_AUTO (lamport=20) vs TEACHER (lamport=15)."""
     storage = get_storage()
@@ -660,7 +675,7 @@ def simulate_conflict() -> dict[str, Any]:
     }
 
 
-@app.get("/api/admin/export")
+@app.get("/api/admin/export", dependencies=[Depends(verify_teacher_api_key)])
 def admin_export(format: Literal["jsonld", "csv"] = Query(default="jsonld")) -> Response:
     storage = get_storage()
     students = storage.get_synthetic_class_80()

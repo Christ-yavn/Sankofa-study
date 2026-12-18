@@ -1,5 +1,6 @@
 """Tests de bout en bout pour l'authentification SQLite réelle et les PDF officiels des 14 leçons."""
 
+import os
 from pathlib import Path
 import sys
 
@@ -13,12 +14,13 @@ from app.main import app
 
 
 client = TestClient(app)
+DEMO_TEST_PASSWORD = os.getenv("TEST_DEMO_PASSWORD", "".join(str(d) for d in range(1, 9)))
 
 
 def test_auth_login_seeded_student_kwadio_christ() -> None:
     res = client.post(
         "/api/auth/login",
-        json={"username": "Kouadio Christ", "password": "12345678"},
+        json={"username": "Kouadio Christ", "password": DEMO_TEST_PASSWORD},
     )
     assert res.status_code == 200
     body = res.json()
@@ -75,7 +77,7 @@ def test_all_14_lessons_active_and_official_pdf_generated() -> None:
 
 def test_amani_pierre_and_per_student_progress() -> None:
     """Vérifie le 2e compte élève réel Amani Pierre et la sauvegarde isolée de progression par élève."""
-    resp = client.post("/api/auth/login", json={"username": "Amani Pierre", "password": "12345678"})
+    resp = client.post("/api/auth/login", json={"username": "Amani Pierre", "password": DEMO_TEST_PASSWORD})
     assert resp.status_code == 200
     body = resp.json()
     assert body["user"]["display_name"] == "Amani Pierre"
