@@ -34,8 +34,10 @@ export const LiveStudentActivityPanel: React.FC<LiveStudentActivityPanelProps> =
   const [newStudentId, setNewStudentId] = useState<string>('');
   const [creatingStudent, setCreatingStudent] = useState<boolean>(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
+  const [selectedStudentId, setSelectedStudentId] = useState<string | null>(null);
 
   const primaryStudent =
+    liveData.active_students.find((s) => s.student_id === selectedStudentId) ??
     liveData.active_students[0] ??
     liveData.active_students.find((s) => s.student_id === 'DEMO_STUDENT_001') ??
     null;
@@ -133,6 +135,28 @@ export const LiveStudentActivityPanel: React.FC<LiveStudentActivityPanelProps> =
         <div className="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-12">
           {/* Colonne gauche : Profil élève actif + 6 compétences + création profil test */}
           <div className="space-y-4 lg:col-span-5">
+            {liveData.active_students.length > 1 && (
+              <div className="flex flex-wrap gap-1.5">
+                {liveData.active_students.map((st) => {
+                  const active = primaryStudent?.student_id === st.student_id;
+                  return (
+                    <button
+                      key={st.student_id}
+                      type="button"
+                      onClick={() => setSelectedStudentId(st.student_id)}
+                      className={`rounded-full px-2.5 py-1 text-[11px] font-bold transition ${
+                        active
+                          ? 'bg-[#111827] text-[#FFD700]'
+                          : 'border border-[#E5E7EB] bg-white text-[#374151] hover:bg-[#F9FAFB]'
+                      }`}
+                    >
+                      {st.display_name || st.student_id} ({Math.round(st.mean_mastery * 100)} %)
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
             {primaryStudent ? (
               <div className="rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] p-4">
                 <div className="flex items-center justify-between gap-2">
@@ -141,8 +165,13 @@ export const LiveStudentActivityPanel: React.FC<LiveStudentActivityPanelProps> =
                       Élève actif suivi
                     </p>
                     <p className="text-sm font-extrabold text-[#111827]">
-                      {primaryStudent.student_id} · {primaryStudent.classe}
+                      {primaryStudent.display_name || primaryStudent.student_id} · {primaryStudent.classe}
                     </p>
+                    {primaryStudent.display_name && primaryStudent.display_name !== primaryStudent.student_id && (
+                      <p className="text-[10px] font-medium text-gray-400">
+                        ID : {primaryStudent.student_id} · Modules validés : {primaryStudent.completed_modules_count ?? 0}
+                      </p>
+                    )}
                   </div>
                   <span className="rounded-full bg-[#111827] px-2.5 py-0.5 text-[11px] font-extrabold text-[#FFD700]">
                     Maîtrise {Math.round(primaryStudent.mean_mastery * 100)} %

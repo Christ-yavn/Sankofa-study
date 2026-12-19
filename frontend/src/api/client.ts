@@ -50,6 +50,14 @@ const OFFLINE_SEEDED_USERS: Record<string, AuthUser> = {
     classe: '1ère D',
     student_id: 'TCH_PROF_KOUASSI',
   },
+  'mr kassi franc': {
+    id: 4,
+    username: 'MR KASSI FRANC',
+    display_name: 'MR KASSI FRANC',
+    role: 'teacher',
+    classe: '1ère D',
+    student_id: 'TCH_MR_KASSI_FRANC',
+  },
 };
 
 export function getStoredAuthToken(): string | null {

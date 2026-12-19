@@ -1,3 +1,4 @@
+import time
 """Tests de bout en bout pour l'authentification SQLite réelle et les PDF officiels des 14 leçons."""
 
 import os
@@ -186,3 +187,58 @@ def test_contextual_anti_cheat_for_l2_sets() -> None:
         assert "Card(A ∪ B)" in diag.fallback_socratic_reply
         assert "communs" in diag.fallback_socratic_reply
         assert "ordre" not in diag.fallback_socratic_reply.lower()
+
+
+def test_mr_kassi_franc_real_class_sync_vs_prof_kouassi_simulation() -> None:
+    """MR KASSI FRANC suit en temps réel les vrais comptes élèves créés; Prof Kouassi suit la simulation 80 élèves."""
+    login_kassi = client.post(
+        "/api/auth/login",
+        json={"username": "MR KASSI FRANC", "password": "12345678", "role": "teacher"},
+    )
+    assert login_kassi.status_code == 200
+    kassi_user = login_kassi.json()["user"]
+    assert kassi_user["role"] == "teacher"
+    assert kassi_user["student_id"] == "TCH_MR_KASSI_FRANC"
+
+    # Scope simulation (Prof Kouassi) : exactement 80 élèves synthétiques
+    ov_sim = client.get("/api/teacher/class-overview?scope=simulation")
+    assert ov_sim.status_code == 200
+    assert ov_sim.json()["is_synthetic"] is True
+    assert ov_sim.json()["student_count"] == 80
+
+    # Inscrire un nouvel élève réel et valider un module
+    unique_name = f"Yao Live Test {int(time.time() * 1000) % 100000}"
+    reg = client.post(
+        "/api/auth/register",
+        json={"username": unique_name, "password": "testpass99", "classe": "1ère D", "role": "student"},
+    )
+    assert reg.status_code == 200
+    new_sid = reg.json()["user"]["student_id"]
+
+    prog = client.post(
+        f"/api/student/{new_sid}/progress",
+        json={"nodeId": "L2_V1", "tdCompleted": True},
+    )
+    assert prog.status_code == 200
+
+    # Scope real (MR KASSI FRANC) : synchronisé immédiatement avec le nouvel élève réel
+    ov_real = client.get("/api/teacher/class-overview?scope=real")
+    assert ov_real.status_code == 200
+    real_data = ov_real.json()
+    assert real_data["is_synthetic"] is False
+    real_ids = [s["student_id"] for s in real_data["students"]]
+    assert "STD_KOUADIO_CHRIST" in real_ids
+    assert "STD_AMANI_PIERRE" in real_ids
+    assert new_sid in real_ids
+    assert all(not sid.startswith("SYNTHETIC_STUDENT_") for sid in real_ids)
+
+    live_real = client.get("/api/teacher/live-activity?scope=real")
+    assert live_real.status_code == 200
+    matched = [s for s in live_real.json()["active_students"] if s["student_id"] == new_sid]
+    assert len(matched) == 1
+    assert matched[0]["display_name"] == unique_name
+    assert matched[0]["completed_modules_count"] >= 1
+
+    pdf_real = client.get("/api/teacher/worksheets/pdf?scope=real")
+    assert pdf_real.status_code == 200
+    assert pdf_real.content.startswith(b"%PDF")

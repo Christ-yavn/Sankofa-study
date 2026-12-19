@@ -23,10 +23,24 @@ CLUSTER_LABELS = [
 ]
 
 
-def compute_class_overview(students: list[dict[str, Any]]) -> dict[str, Any]:
-    """Calcule la heatmap 6 nœuds, les élèves à risque et les 4 îlots K-Means (random_state=42)."""
+def compute_class_overview(
+    students: list[dict[str, Any]], is_synthetic: bool = True
+) -> dict[str, Any]:
+    """Calcule la heatmap 6 nœuds, les élèves à risque et les îlots K-Means (random_state=42)."""
     if not students:
-        return {"student_count": 0, "is_synthetic": True, "heatmap": {}, "clusters": [], "at_risk_students": []}
+        return {
+            "student_count": 0,
+            "is_synthetic": is_synthetic,
+            "zone_distribution": {"urbain": 0, "rural": 0},
+            "heatmap": {
+                nid: {"mean_mastery": 0.0, "below_50_count": 0, "mastered_count": 0}
+                for nid in NODES_ORDER
+            },
+            "clusters": [],
+            "at_risk_count": 0,
+            "at_risk_students": [],
+            "students": [],
+        }
 
     matrix = np.array(
         [
@@ -40,9 +54,13 @@ def compute_class_overview(students: list[dict[str, Any]]) -> dict[str, Any]:
         dtype=float,
     )
 
-    n_clusters = min(4, len(students))
-    kmeans = KMeans(n_clusters=n_clusters, random_state=42, n_init=10)
-    raw_labels = kmeans.fit_predict(matrix)
+    distinct_rows = len(np.unique(np.round(matrix, 6), axis=0))
+    n_clusters = max(1, min(4, len(students), distinct_rows))
+    if n_clusters == 1:
+        raw_labels = np.zeros(len(students), dtype=int)
+    else:
+        kmeans = KMeans(n_clusters=n_clusters, random_state=42, n_init=10)
+        raw_labels = kmeans.fit_predict(matrix)
 
     # Ordonner les clusters du niveau le plus fragile au plus avancé
     cluster_means = [
@@ -84,7 +102,8 @@ def compute_class_overview(students: list[dict[str, Any]]) -> dict[str, Any]:
     at_risk = [
         {
             "student_id": st["student_id"],
-            "is_synthetic": True,
+            "display_name": st.get("display_name", st["student_id"]),
+            "is_synthetic": is_synthetic,
             "zone": st["zone"],
             "mean_mastery": st["mean_mastery"],
             "dropout_risk": st["dropout_risk"],
@@ -96,7 +115,7 @@ def compute_class_overview(students: list[dict[str, Any]]) -> dict[str, Any]:
     ]
 
     return {
-        "is_synthetic": True,
+        "is_synthetic": is_synthetic,
         "student_count": len(students),
         "zone_distribution": {
             "urbain": sum(1 for s in students if s["zone"] == "urbain"),
@@ -109,7 +128,9 @@ def compute_class_overview(students: list[dict[str, Any]]) -> dict[str, Any]:
         "students": [
             {
                 "student_id": st["student_id"],
-                "is_synthetic": True,
+                "display_name": st.get("display_name", st["student_id"]),
+                "completed_modules_count": st.get("completed_modules_count", 0),
+                "is_synthetic": is_synthetic,
                 "zone": st["zone"],
                 "mean_mastery": st["mean_mastery"],
                 "dropout_risk": st["dropout_risk"],

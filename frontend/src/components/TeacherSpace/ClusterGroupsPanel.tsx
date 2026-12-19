@@ -3,16 +3,19 @@ import { Download, Layers, Printer, Users } from 'lucide-react';
 import {
   downloadTeacherWorksheetsPdf,
   type ClusterSummary,
+  type TeacherScope,
 } from '../../api/teacherAdminClient';
 
 interface ClusterGroupsPanelProps {
   clusters: ClusterSummary[];
   nodeLabels: Record<string, string>;
+  scope?: TeacherScope;
 }
 
 export const ClusterGroupsPanel: React.FC<ClusterGroupsPanelProps> = ({
   clusters,
   nodeLabels,
+  scope = 'simulation',
 }) => {
   const [downloading, setDownloading] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
@@ -20,7 +23,7 @@ export const ClusterGroupsPanel: React.FC<ClusterGroupsPanelProps> = ({
   const handleDownloadWorksheets = async () => {
     setDownloading(true);
     setNotice(null);
-    const ok = await downloadTeacherWorksheetsPdf();
+    const ok = await downloadTeacherWorksheetsPdf(scope);
     setDownloading(false);
     if (!ok) {
       setNotice(

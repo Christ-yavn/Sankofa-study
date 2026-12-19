@@ -424,6 +424,7 @@ export const App: React.FC = () => {
       {activeTab === 'teacher' && isTeacher && (
         <TeacherSpace
           curriculum={curriculum}
+          currentUser={currentUser}
           onBackToCourses={() => handleSelectTab('courses')}
           onCurriculumUpdated={refreshCurriculumAndFeedback}
           hideBackToCourses

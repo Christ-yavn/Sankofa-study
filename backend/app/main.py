@@ -239,6 +239,7 @@ def upsert_student_progress_endpoint(student_id: str, payload: dict[str, Any]) -
         td_completed=payload.get("tdCompleted"),
         protege_consolidated=payload.get("protegeConsolidated"),
     )
+    get_cache().delete_prefix("teacher:")
     return {"status": "ok", "student_id": student_id, "record": record}
 
 
@@ -505,15 +506,25 @@ def sync_events(req: SyncEventsRequest) -> dict[str, Any]:
 
 
 @app.get("/api/teacher/live-activity", dependencies=[Depends(verify_teacher_api_key)])
-def teacher_live_activity(student_id: str | None = Query(default=None)) -> dict[str, Any]:
-    """Suivi temps réel des élèves actifs, de leurs essais TD et des contestations en SQLite."""
+def teacher_live_activity(
+    student_id: str | None = Query(default=None),
+    scope: str = Query(default="simulation"),
+) -> dict[str, Any]:
+    """Suivi temps réel des élèves actifs (scope='real' pour MR KASSI FRANC, 'simulation' pour Prof Kouassi)."""
+    clean_scope = "real" if scope.strip().lower() == "real" else "simulation"
     cache = get_cache()
+    cache_key = f"teacher:live_activity:{clean_scope}"
     if student_id is None:
-        cached = cache.get_json("teacher:live_activity")
+        cached = cache.get_json(cache_key)
         if isinstance(cached, dict):
             return cached
     storage = get_storage()
-    active_raw = storage.get_active_students()
+    active_raw = (
+        storage.get_real_registered_students()
+        if clean_scope == "real"
+        else storage.get_active_students()
+    )
+    real_ids = {st["student_id"] for st in active_raw}
     active_students = []
     for st in active_raw:
         nodes_detailed = {
@@ -523,6 +534,8 @@ def teacher_live_activity(student_id: str | None = Query(default=None)) -> dict[
         active_students.append(
             {
                 "student_id": st["student_id"],
+                "display_name": st.get("display_name", st["student_id"]),
+                "completed_modules_count": st.get("completed_modules_count", 0),
                 "classe": st["classe"],
                 "zone": st["zone"],
                 "mean_mastery": st["mean_mastery"],
@@ -537,9 +550,13 @@ def teacher_live_activity(student_id: str | None = Query(default=None)) -> dict[
 
     recent_attempts = storage.get_recent_student_attempts(student_id=student_id, limit=30)
     contestations = storage.get_contestations(student_id=student_id)
+    if clean_scope == "real" and student_id is None:
+        recent_attempts = [a for a in recent_attempts if a.get("student_id") in real_ids]
+        contestations = [c for c in contestations if c.get("student_id") in real_ids]
     pending_count = sum(1 for c in contestations if c.get("status") == "RECORDED_FOR_TEACHER")
 
     payload = {
+        "scope": clean_scope,
         "active_students": active_students,
         "recent_attempts": recent_attempts,
         "contestations": contestations,
@@ -547,7 +564,7 @@ def teacher_live_activity(student_id: str | None = Query(default=None)) -> dict[
         "active_overrides_count": len(storage.get_all_overrides()),
     }
     if student_id is None:
-        cache.set_json("teacher:live_activity", payload, ttl_sec=5)
+        cache.set_json(cache_key, payload, ttl_sec=3 if clean_scope == "real" else 5)
     return payload
 
 
@@ -582,20 +599,33 @@ def create_teacher_student(req: CreateStudentRequest) -> dict[str, Any]:
 
 
 @app.get("/api/teacher/class-overview", dependencies=[Depends(verify_teacher_api_key)])
-def teacher_class_overview() -> dict[str, Any]:
+def teacher_class_overview(scope: str = Query(default="simulation")) -> dict[str, Any]:
+    clean_scope = "real" if scope.strip().lower() == "real" else "simulation"
     cache = get_cache()
-    cached = cache.get_json("teacher:class_overview")
+    cache_key = f"teacher:class_overview:{clean_scope}"
+    cached = cache.get_json(cache_key)
     if isinstance(cached, dict):
         return cached
     storage = get_storage()
-    students = storage.get_synthetic_class_80()
-    active_students = storage.get_active_students()
+    if clean_scope == "real":
+        students = storage.get_real_registered_students()
+        active_students = students
+        overview = compute_class_overview(students, is_synthetic=False)
+    else:
+        students = storage.get_synthetic_class_80()
+        active_students = storage.get_active_students()
+        overview = compute_class_overview(students, is_synthetic=True)
     contestations = storage.get_contestations()
-    overview = compute_class_overview(students)
+    if clean_scope == "real":
+        real_ids = {st["student_id"] for st in students}
+        contestations = [c for c in contestations if c.get("student_id") in real_ids]
+    overview["scope"] = clean_scope
     overview["active_students_count"] = len(active_students)
     overview["active_students"] = [
         {
             "student_id": st["student_id"],
+            "display_name": st.get("display_name", st["student_id"]),
+            "completed_modules_count": st.get("completed_modules_count", 0),
             "classe": st["classe"],
             "zone": st["zone"],
             "mean_mastery": st["mean_mastery"],
@@ -611,20 +641,26 @@ def teacher_class_overview() -> dict[str, Any]:
     overview["pending_contestations_count"] = sum(
         1 for c in contestations if c.get("status") == "RECORDED_FOR_TEACHER"
     )
-    cache.set_json("teacher:class_overview", overview, ttl_sec=30)
+    cache.set_json(cache_key, overview, ttl_sec=5 if clean_scope == "real" else 30)
     return overview
 
 
 @app.get("/api/teacher/worksheets/pdf", dependencies=[Depends(verify_teacher_api_key)])
-def teacher_worksheets_pdf() -> Response:
+def teacher_worksheets_pdf(scope: str = Query(default="simulation")) -> Response:
+    clean_scope = "real" if scope.strip().lower() == "real" else "simulation"
     storage = get_storage()
-    overview = compute_class_overview(storage.get_synthetic_class_80())
+    if clean_scope == "real":
+        overview = compute_class_overview(storage.get_real_registered_students(), is_synthetic=False)
+        filename = "sankofa_fiches_td_classe_reelle_1d.pdf"
+    else:
+        overview = compute_class_overview(storage.get_synthetic_class_80(), is_synthetic=True)
+        filename = "sankofa_4_fiches_td_1d.pdf"
     effective_curriculum, _ = _build_effective_curriculum(storage)
     pdf_bytes = generate_teacher_worksheets_pdf(overview, effective_curriculum)
     return Response(
         content=pdf_bytes,
         media_type="application/pdf",
-        headers={"Content-Disposition": 'attachment; filename="sankofa_4_fiches_td_1d.pdf"'},
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
     )
 
 

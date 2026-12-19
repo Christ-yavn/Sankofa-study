@@ -276,13 +276,48 @@ class Storage:
             ).fetchall()
             return [self._row_to_student(r) for r in rows]
 
+    def _enrich_student_meta(self, conn: sqlite3.Connection, st: dict[str, Any]) -> dict[str, Any]:
+        u = conn.execute(
+            "SELECT display_name, username FROM users WHERE student_id = ? LIMIT 1",
+            (st["student_id"],),
+        ).fetchone()
+        if u:
+            st["display_name"] = u["display_name"] or u["username"]
+        else:
+            st["display_name"] = st["student_id"]
+        done_row = conn.execute(
+            """
+            SELECT COUNT(*) AS cnt FROM student_node_progress
+            WHERE student_id = ? AND (video_completed = 1 OR td_completed = 1 OR protege_consolidated = 1)
+            """,
+            (st["student_id"],),
+        ).fetchone()
+        st["completed_modules_count"] = int(done_row["cnt"]) if done_row else 0
+        return st
+
     def get_active_students(self) -> list[dict[str, Any]]:
-        """Retourne les élèves actifs suivis en temps réel (DEMO_STUDENT_001 + profils créés par le prof)."""
+        """Retourne les élèves actifs suivis en temps réel (DEMO_STUDENT_001 + comptes élèves réels)."""
         with self.connect() as conn:
             rows = conn.execute(
                 "SELECT * FROM students WHERE student_id NOT LIKE 'SYNTHETIC_STUDENT_%' ORDER BY updated_at DESC"
             ).fetchall()
-            return [self._row_to_student(r) for r in rows]
+            return [self._enrich_student_meta(conn, self._row_to_student(r)) for r in rows]
+
+    def get_real_registered_students(self) -> list[dict[str, Any]]:
+        """Retourne exclusivement les comptes élèves réels créés (synchronisés pour MR KASSI FRANC)."""
+        with self.connect() as conn:
+            rows = conn.execute(
+                """
+                SELECT s.*
+                FROM students s
+                LEFT JOIN users u ON u.student_id = s.student_id
+                WHERE s.student_id NOT LIKE 'SYNTHETIC_STUDENT_%'
+                  AND s.student_id != 'DEMO_STUDENT_001'
+                  AND (s.is_synthetic = 0 OR LOWER(COALESCE(u.role, '')) = 'student')
+                ORDER BY s.updated_at DESC
+                """
+            ).fetchall()
+            return [self._enrich_student_meta(conn, self._row_to_student(r)) for r in rows]
 
     def create_active_student(
         self,
@@ -566,6 +601,7 @@ class Storage:
         ]
         default_teachers = [
             ("Prof Kouassi", "TCH_PROF_KOUASSI"),
+            ("MR KASSI FRANC", "TCH_MR_KASSI_FRANC"),
         ]
         initial_bkt = {
             "L2_V1": {"alpha": 2.0, "beta": 2.0, "consecutive_failures": 0, "next_review_days": 1.0},

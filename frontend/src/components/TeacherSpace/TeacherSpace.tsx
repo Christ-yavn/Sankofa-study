@@ -4,10 +4,11 @@ import {
   buildOfflineClassOverview,
   fetchClassOverviewResilient,
   fetchLiveActivityResilient,
+  getTeacherScope,
   type ClassOverviewData,
   type LiveActivityData,
 } from '../../api/teacherAdminClient';
-import type { CurriculumData } from '../../types/curriculum';
+import type { AuthUser, CurriculumData } from '../../types/curriculum';
 import { ClassOverviewPanel } from './ClassOverviewPanel';
 import { ClusterGroupsPanel } from './ClusterGroupsPanel';
 import { LiveStudentActivityPanel } from './LiveStudentActivityPanel';
@@ -15,6 +16,7 @@ import { TeacherSupervisionPanel } from './TeacherSupervisionPanel';
 
 interface TeacherSpaceProps {
   curriculum: CurriculumData;
+  currentUser?: AuthUser | null;
   onBackToCourses: () => void;
   onCurriculumUpdated?: () => void;
   hideBackToCourses?: boolean;
@@ -33,10 +35,13 @@ const EMPTY_LIVE: LiveActivityData = {
 
 export const TeacherSpace: React.FC<TeacherSpaceProps> = ({
   curriculum,
+  currentUser = null,
   onBackToCourses,
   onCurriculumUpdated,
   hideBackToCourses = false,
 }) => {
+  const teacherScope = useMemo(() => getTeacherScope(currentUser), [currentUser]);
+  const isRealClass = teacherScope === 'real';
   const [subTab, setSubTab] = useState<TeacherSubTab>('overview');
   const [overview, setOverview] = useState<ClassOverviewData>(() => buildOfflineClassOverview());
   const [liveData, setLiveData] = useState<LiveActivityData>(EMPTY_LIVE);
@@ -45,17 +50,22 @@ export const TeacherSpace: React.FC<TeacherSpaceProps> = ({
   const refreshAll = useCallback(async () => {
     setLoadingLive(true);
     const [ov, live] = await Promise.all([
-      fetchClassOverviewResilient(),
-      fetchLiveActivityResilient(),
+      fetchClassOverviewResilient(teacherScope),
+      fetchLiveActivityResilient(teacherScope),
     ]);
     setOverview(ov);
     setLiveData(live);
     setLoadingLive(false);
-  }, []);
+  }, [teacherScope]);
 
   useEffect(() => {
     void refreshAll();
-  }, [refreshAll]);
+    if (!isRealClass) return;
+    const interval = window.setInterval(() => {
+      void refreshAll();
+    }, 10000);
+    return () => window.clearInterval(interval);
+  }, [refreshAll, isRealClass]);
 
   const nodeLabels = useMemo(() => {
     const map: Record<string, string> = {};
@@ -74,8 +84,9 @@ export const TeacherSpace: React.FC<TeacherSpaceProps> = ({
         <div className="flex items-center gap-2">
           <ShieldAlert className="h-4 w-4 shrink-0 text-[#111827]" />
           <span>
-            DONNÉES SYNTHÉTIQUES — Classe simulée de 80 élèves (Première D · Zéro donnée personnelle
-            réelle)
+            {isRealClass
+              ? `CLASSE RÉELLE 1ÈRE D — ${currentUser?.display_name || 'MR KASSI FRANC'} · Synchronisé en temps réel avec ${overview.student_count} compte(s) élève(s) créé(s)`
+              : 'DONNÉES SYNTHÉTIQUES (Prof Test) — Classe simulée de 80 élèves (Première D · Zéro donnée personnelle réelle)'}
           </span>
         </div>
 
@@ -132,8 +143,8 @@ export const TeacherSpace: React.FC<TeacherSpaceProps> = ({
       <div className="flex flex-wrap gap-2 border-b border-[#E5E7EB] pb-3">
         {(
           [
-            ['overview', 'Vue d’ensemble & Heatmap (80)', BarChart3],
-            ['clusters', '4 Îlots K-Means & Fiches PDF', Layers],
+            ['overview', `Vue d’ensemble & Heatmap (${overview.student_count})`, BarChart3],
+            ['clusters', `${overview.clusters.length || 4} Îlots K-Means & Fiches PDF`, Layers],
             ['supervision', 'Supervision Contenus IA', ShieldCheck],
           ] as const
         ).map(([id, label, Icon]) => (
@@ -157,7 +168,7 @@ export const TeacherSpace: React.FC<TeacherSpaceProps> = ({
         <ClassOverviewPanel overview={overview} nodeLabels={nodeLabels} />
       )}
       {subTab === 'clusters' && (
-        <ClusterGroupsPanel clusters={overview.clusters} nodeLabels={nodeLabels} />
+        <ClusterGroupsPanel clusters={overview.clusters} nodeLabels={nodeLabels} scope={teacherScope} />
       )}
       {subTab === 'supervision' && (
         <TeacherSupervisionPanel

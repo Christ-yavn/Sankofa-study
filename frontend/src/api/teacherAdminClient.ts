@@ -8,8 +8,22 @@ const API_BASE =
 
 export const NODES_ORDER = ['L2_V1', 'L2_V2', 'L2_V3', 'L5_V1', 'L5_V2', 'L5_V3'] as const;
 
+export type TeacherScope = 'simulation' | 'real';
+
+/** Détermine si le professeur connecté voit la simulation (Prof Kouassi) ou les vrais comptes élèves (MR KASSI FRANC). */
+export function getTeacherScope(user?: { username?: string | null; student_id?: string | null } | null): TeacherScope {
+  const sid = String(user?.student_id || '').trim().toUpperCase();
+  const uname = String(user?.username || '').trim().toLowerCase();
+  if (sid === 'TCH_PROF_KOUASSI' || uname === 'prof kouassi' || uname.includes('test')) {
+    return 'simulation';
+  }
+  return 'real';
+}
+
 export interface SyntheticStudentItem {
   student_id: string;
+  display_name?: string;
+  completed_modules_count?: number;
   is_synthetic: boolean;
   zone: 'urbain' | 'rural';
   mean_mastery: number;
@@ -42,6 +56,8 @@ export interface TeacherOverrideItem {
 
 export interface ActiveStudentLive {
   student_id: string;
+  display_name?: string;
+  completed_modules_count?: number;
   classe: string;
   zone: string;
   mean_mastery: number;
@@ -211,9 +227,15 @@ export function buildOfflineClassOverview(): ClassOverviewData {
   };
 }
 
-export async function fetchClassOverviewResilient(): Promise<ClassOverviewData> {
+export async function fetchClassOverviewResilient(
+  scope: TeacherScope = 'simulation'
+): Promise<ClassOverviewData> {
   try {
-    const res = await fetchWithTimeout(`${API_BASE}/api/teacher/class-overview`, { method: 'GET' }, 15000);
+    const res = await fetchWithTimeout(
+      `${API_BASE}/api/teacher/class-overview?scope=${encodeURIComponent(scope)}`,
+      { method: 'GET' },
+      15000
+    );
     if (res.ok) {
       const data = (await res.json()) as Omit<ClassOverviewData, 'source'>;
       return { ...data, source: 'backend' };
@@ -221,12 +243,37 @@ export async function fetchClassOverviewResilient(): Promise<ClassOverviewData> 
   } catch {
     // Repli local 100 % hors-ligne
   }
+  if (scope === 'real') {
+    return {
+      is_synthetic: false,
+      student_count: 0,
+      zone_distribution: { urbain: 0, rural: 0 },
+      heatmap: Object.fromEntries(
+        NODES_ORDER.map((nid) => [nid, { mean_mastery: 0, below_50_count: 0, mastered_count: 0 }])
+      ),
+      clusters: [],
+      at_risk_count: 0,
+      students: [],
+      teacher_overrides: [],
+      conflict_audit_log: [],
+      student_contestations: [],
+      active_students_count: 0,
+      pending_contestations_count: 0,
+      source: 'offline_local',
+    };
+  }
   return buildOfflineClassOverview();
 }
 
-export async function fetchLiveActivityResilient(): Promise<LiveActivityData> {
+export async function fetchLiveActivityResilient(
+  scope: TeacherScope = 'simulation'
+): Promise<LiveActivityData> {
   try {
-    const res = await fetchWithTimeout(`${API_BASE}/api/teacher/live-activity`, { method: 'GET' }, 15000);
+    const res = await fetchWithTimeout(
+      `${API_BASE}/api/teacher/live-activity?scope=${encodeURIComponent(scope)}`,
+      { method: 'GET' },
+      15000
+    );
     if (res.ok) {
       const data = (await res.json()) as Omit<LiveActivityData, 'source'>;
       return { ...data, source: 'backend' };
@@ -294,15 +341,22 @@ export async function createTeacherStudentResilient(
   return { ok: false, offline: true };
 }
 
-export async function downloadTeacherWorksheetsPdf(): Promise<boolean> {
+export async function downloadTeacherWorksheetsPdf(
+  scope: TeacherScope = 'simulation'
+): Promise<boolean> {
   try {
-    const res = await fetchWithTimeout(`${API_BASE}/api/teacher/worksheets/pdf`, { method: 'GET' }, 15000);
+    const res = await fetchWithTimeout(
+      `${API_BASE}/api/teacher/worksheets/pdf?scope=${encodeURIComponent(scope)}`,
+      { method: 'GET' },
+      15000
+    );
     if (res.ok && (res.headers.get('content-type') || '').includes('application/pdf')) {
       const blob = await res.blob();
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'sankofa_4_fiches_td_1d.pdf';
+      a.download =
+        scope === 'real' ? 'sankofa_fiches_td_classe_reelle_1d.pdf' : 'sankofa_4_fiches_td_1d.pdf';
       document.body.appendChild(a);
       a.click();
       a.remove();
