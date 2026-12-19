@@ -450,13 +450,13 @@ def reexplain_endpoint(req: ReexplainRequest) -> ReexplainCapsuleResponse:
 @app.post("/api/multimodal/asr")
 async def multimodal_asr(audio: UploadFile = File(...)) -> dict[str, Any]:
     content = await audio.read()
-    return proxy_asr(content, audio.filename or "audio.wav")
+    return proxy_asr(content, audio.filename or "audio.webm", audio.content_type or "audio/webm")
 
 
 @app.post("/api/multimodal/ocr")
 async def multimodal_ocr(image: UploadFile = File(...)) -> dict[str, Any]:
     content = await image.read()
-    return proxy_ocr(get_storage(), content, image.filename or "cahier.jpg")
+    return proxy_ocr(get_storage(), content, image.filename or "cahier.jpg", image.content_type or "image/jpeg")
 
 
 @app.get("/api/multimodal/tts/voices")

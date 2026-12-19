@@ -680,16 +680,20 @@ export function extractOcrText(data: {
 export async function transcribeAudioResilient(
   audioBlob: Blob,
   chapterContext: string
-): Promise<{ ok: boolean; text: string; offline: boolean }> {
+): Promise<{ ok: boolean; text: string; offline: boolean; message?: string }> {
   try {
     const form = new FormData();
-    const ext = audioBlob.type.includes('ogg') ? 'ogg' : 'webm';
+    const ext = audioBlob.type.includes('mp4')
+      ? 'm4a'
+      : audioBlob.type.includes('ogg')
+      ? 'ogg'
+      : 'webm';
     form.append('audio', audioBlob, `note_vocale.${ext}`);
     form.append('context', chapterContext);
     const res = await fetchWithTimeout(
       `${API_BASE}/api/multimodal/asr`,
       { method: 'POST', body: form },
-      12000
+      25000
     );
     if (res.ok) {
       const data = (await res.json()) as {
@@ -698,30 +702,35 @@ export async function transcribeAudioResilient(
         text?: string;
         transcript?: string;
         status?: string;
+        message?: string;
       };
       const text = extractAsrTranscript(data);
       if (text && data.status !== 'offline_fallback') {
         return { ok: true, text, offline: false };
       }
+      if (data.message) {
+        return { ok: false, text: '', offline: false, message: data.message };
+      }
     }
   } catch {
-    // Bascule vers reconnaissance locale ou clavier
+    // Réseau coupé ou délai dépassé
   }
   return { ok: false, text: '', offline: true };
 }
 
 /** Analyse une photo de cahier via /api/multimodal/ocr ; si hors-ligne, file locale Dexie. */
 export async function recognizePhotoResilient(
-  imageFile: File,
+  imageFile: File | Blob,
   exerciseId: string
-): Promise<{ ok: boolean; text: string; offline: boolean }> {
+): Promise<{ ok: boolean; text: string; offline: boolean; message?: string }> {
   try {
     const form = new FormData();
-    form.append('image', imageFile, imageFile.name || 'cahier.jpg');
+    const fname = imageFile instanceof File && imageFile.name ? imageFile.name : 'cahier.jpg';
+    form.append('image', imageFile, fname);
     const res = await fetchWithTimeout(
       `${API_BASE}/api/multimodal/ocr`,
       { method: 'POST', body: form },
-      15000
+      32000
     );
     if (res.ok) {
       const data = (await res.json()) as {
@@ -729,10 +738,14 @@ export async function recognizePhotoResilient(
         text?: string;
         recognized_text?: string;
         status?: string;
+        message?: string;
       };
       const text = extractOcrText(data);
       if (text && data.status !== 'offline_fallback' && data.status !== 'queued_offline') {
         return { ok: true, text, offline: false };
+      }
+      if (data.message) {
+        return { ok: false, text: '', offline: false, message: data.message };
       }
     }
   } catch {
@@ -740,7 +753,7 @@ export async function recognizePhotoResilient(
   }
 
   await recordLocalEvent('OFFLINE_PHOTO_QUEUED', exerciseId, {
-    filename: imageFile.name,
+    filename: imageFile instanceof File ? imageFile.name : 'cahier.jpg',
     size_bytes: imageFile.size,
     mime_type: imageFile.type,
   });

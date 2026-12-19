@@ -84,7 +84,7 @@ def generate_socratic_reply(
                         {"role": "system", "content": CLAUDE_LEARNING_MODE_SYSTEM_PROMPT},
                         {"role": "user", "content": user_prompt},
                     ],
-                    "max_tokens": 180,
+                    "max_tokens": 260,
                     "temperature": 0.25,
                     "json_mode": False,
                 },
@@ -258,22 +258,24 @@ def evaluate_protege_refutation(
     )
 
 
-def proxy_asr(audio_bytes: bytes, filename: str) -> dict[str, Any]:
-    """Transfère l'audio au serveur Kaggle `/v1/asr` ou renvoie un statut offline propre."""
+def proxy_asr(audio_bytes: bytes, filename: str, content_type: str = "audio/webm") -> dict[str, Any]:
+    """Transfère l'audio au serveur Kaggle `/v1/asr` (timeout 22s) ou renvoie un statut honnête."""
     if not settings.is_kaggle_enabled:
         return {
             "status": "offline_fallback",
-            "message": "Serveur vocal Kaggle hors-ligne : bascule sur la saisie texte ou la reconnaissance vocale locale.",
+            "reason": "kaggle_disabled",
+            "message": "Serveur IA Kaggle non connecté sur Render (KAGGLE_SERVER_URL inactif).",
             "raw_text": "",
             "normalized_text": "",
             "text": "",
         }
+    mime = content_type or "audio/webm"
     try:
-        with httpx.Client(timeout=settings.kaggle_timeout_sec) as client:
+        with httpx.Client(timeout=settings.kaggle_asr_timeout_sec) as client:
             resp = client.post(
                 f"{settings.kaggle_server_url}/v1/asr",
                 headers=_kaggle_headers(),
-                files={"audio": (filename, audio_bytes, "audio/wav")},
+                files={"audio": (filename, audio_bytes, mime)},
             )
             resp.raise_for_status()
             data = resp.json()
@@ -283,31 +285,36 @@ def proxy_asr(audio_bytes: bytes, filename: str) -> dict[str, Any]:
     except Exception:
         return {
             "status": "offline_fallback",
-            "message": "Délai dépassé sur Kaggle ASR : utilise la saisie texte directe.",
+            "reason": "kaggle_timeout",
+            "message": "Le serveur vocal Kaggle a mis trop de temps à répondre. Réessaie avec un message plus court ou utilise le clavier.",
             "raw_text": "",
             "normalized_text": "",
             "text": "",
         }
 
 
-def proxy_ocr(storage: Storage, image_bytes: bytes, filename: str) -> dict[str, Any]:
-    """Transfère la photo de cahier vers Kaggle `/v1/ocr` ou la met en file d'attente locale si offline."""
+def proxy_ocr(
+    storage: Storage, image_bytes: bytes, filename: str, content_type: str = "image/jpeg"
+) -> dict[str, Any]:
+    """Transfère la photo de cahier vers Kaggle `/v1/ocr` (timeout 28s) ou la met en file locale."""
     if not settings.is_kaggle_enabled:
         queue_id = storage.queue_offline_ocr(filename=filename, size_bytes=len(image_bytes))
         return {
             "status": "queued_offline",
+            "reason": "kaggle_disabled",
             "queue_id": queue_id,
             "student_sas_required": True,
             "transcription_latex": "",
             "text": "",
-            "message": "Photo enregistrée en file locale : elle sera transcrite dès le retour de la connexion, ou tu peux taper ton calcul maintenant.",
+            "message": "Serveur photo OCR Kaggle non connecté sur Render (vérifie KAGGLE_SERVER_URL). Photo gardée en local ; tu peux saisir ta réponse au clavier.",
         }
+    mime = content_type or "image/jpeg"
     try:
-        with httpx.Client(timeout=settings.kaggle_timeout_sec) as client:
+        with httpx.Client(timeout=settings.kaggle_ocr_timeout_sec) as client:
             resp = client.post(
                 f"{settings.kaggle_server_url}/v1/ocr",
                 headers=_kaggle_headers(),
-                files={"image": (filename, image_bytes, "image/jpeg")},
+                files={"image": (filename, image_bytes, mime)},
             )
             resp.raise_for_status()
             data = resp.json()
@@ -318,11 +325,12 @@ def proxy_ocr(storage: Storage, image_bytes: bytes, filename: str) -> dict[str, 
         queue_id = storage.queue_offline_ocr(filename=filename, size_bytes=len(image_bytes))
         return {
             "status": "queued_offline",
+            "reason": "kaggle_timeout",
             "queue_id": queue_id,
             "student_sas_required": True,
             "transcription_latex": "",
             "text": "",
-            "message": "Serveur OCR indisponible : photo mise en file locale sans perte.",
+            "message": "Le serveur OCR Kaggle n'a pas répondu à temps (photo trop lourde ou GPU occupé). Réessaie ou écris ton calcul au clavier.",
         }
 
 

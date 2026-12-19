@@ -25,6 +25,41 @@ type BrowserSpeechRecognition = {
   stop: () => void;
 };
 
+
+/** Compresse une photo smartphone (max 1024px JPEG) pour accélérer l'OCR Kaggle (3x plus rapide). */
+async function compressImageForOcr(file: File): Promise<Blob> {
+  if (typeof document === 'undefined' || !file.type.startsWith('image/')) return file;
+  return new Promise((resolve) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const maxDim = 1024;
+      let { width, height } = img;
+      if (width > maxDim || height > maxDim) {
+        const ratio = Math.min(maxDim / width, maxDim / height);
+        width = Math.round(width * ratio);
+        height = Math.round(height * ratio);
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) {
+        resolve(file);
+        return;
+      }
+      ctx.drawImage(img, 0, 0, width, height);
+      canvas.toBlob((blob) => resolve(blob || file), 'image/jpeg', 0.82);
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      resolve(file);
+    };
+    img.src = url;
+  });
+}
+
 export const MultimodalInputBar: React.FC<MultimodalInputBarProps> = ({
   exerciseId,
   chapterContext,
@@ -136,8 +171,12 @@ export const MultimodalInputBar: React.FC<MultimodalInputBarProps> = ({
 
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const mimeType = MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : 'audio/ogg';
-      const recorder = new MediaRecorder(stream, { mimeType });
+      const preferredTypes = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'];
+      const supportedType = preferredTypes.find((t) => MediaRecorder.isTypeSupported(t));
+      const recorder = supportedType
+        ? new MediaRecorder(stream, { mimeType: supportedType })
+        : new MediaRecorder(stream);
+      const finalMime = supportedType || recorder.mimeType || 'audio/webm';
       chunksRef.current = [];
 
       recorder.ondataavailable = (ev) => {
@@ -146,12 +185,15 @@ export const MultimodalInputBar: React.FC<MultimodalInputBarProps> = ({
 
       recorder.onstop = async () => {
         stream.getTracks().forEach((t) => t.stop());
-        const blob = new Blob(chunksRef.current, { type: mimeType });
+        const blob = new Blob(chunksRef.current, { type: finalMime });
         setBusyMode('voice');
         const res = await transcribeAudioResilient(blob, chapterContext);
         if (res.ok && res.text) {
           setBusyMode(null);
           onTranscriptionReady(createPendingTranscription('voice', res.text));
+        } else if (res.message) {
+          setBusyMode(null);
+          setStatusNotice(res.message);
         } else {
           runBrowserSpeechFallback();
         }
@@ -180,14 +222,21 @@ export const MultimodalInputBar: React.FC<MultimodalInputBarProps> = ({
     setPhotoThumb(previewUrl);
     setBusyMode('photo');
 
-    const res = await recognizePhotoResilient(file, exerciseId);
+    const compressed = await compressImageForOcr(file);
+    const res = await recognizePhotoResilient(compressed, exerciseId);
     setBusyMode(null);
 
     if (res.ok && res.text) {
       onTranscriptionReady(createPendingTranscription('photo', res.text, previewUrl));
+    } else if (res.message) {
+      setStatusNotice(res.message);
+    } else if (typeof navigator !== 'undefined' && navigator.onLine) {
+      setStatusNotice(
+        'Le serveur OCR Kaggle n’a pas répondu à temps (vérifie KAGGLE_SERVER_URL sur Render). Tu peux réessayer ou saisir ta démarche au clavier.'
+      );
     } else {
       setStatusNotice(
-        'Photo sauvegardée localement pour analyse dès le retour du réseau — tu peux recopier ta réponse ci-dessous pour continuer immédiatement.'
+        'Mode hors-ligne : photo sauvegardée localement pour analyse au retour du réseau — tu peux saisir ta réponse ci-dessous.'
       );
     }
   };

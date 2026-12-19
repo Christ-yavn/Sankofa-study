@@ -61,7 +61,9 @@ class Settings:
         self.redis_url: str = os.getenv("REDIS_URL", "").strip()
         self.cache_default_ttl_sec: int = int(os.getenv("CACHE_TTL_SEC", "300"))
         self.ai_mode: str = os.getenv("AI_MODE", "AUTO").upper()
-        self.kaggle_timeout_sec: float = float(os.getenv("KAGGLE_TIMEOUT_SEC", "6.0"))
+        self.kaggle_timeout_sec: float = float(os.getenv("KAGGLE_TIMEOUT_SEC", "15.0"))
+        self.kaggle_asr_timeout_sec: float = float(os.getenv("KAGGLE_ASR_TIMEOUT_SEC", "22.0"))
+        self.kaggle_ocr_timeout_sec: float = float(os.getenv("KAGGLE_OCR_TIMEOUT_SEC", "28.0"))
         self.kill_switch_active: bool = False
         self.db_path: Path = Path(os.getenv("SANKOFA_DB_PATH", str(DEFAULT_DB_PATH)))
         self.cors_origins_raw: str = os.getenv("CORS_ORIGINS", "*")

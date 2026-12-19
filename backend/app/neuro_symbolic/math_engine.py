@@ -157,6 +157,37 @@ class _MathParser:
         raise ValueError(f"Fonction inconnue : {fn}")
 
 
+
+HELP_REQUEST_PATTERNS = [
+    r"\bexplique",
+    r"\bcomprends?\s+pas\b",
+    r"\bpas\s+compris\b",
+    r"\bbloqu[ée]e?\b",
+    r"\baide[zr]?\b",
+    r"\bcomment\s+(faire|on|je|calculer|trouver|r[ée]soudre)\b",
+    r"\bpourquoi\b",
+    r"\bje\s+ne\s+sais\s+pas\b",
+    r"\bje\s+sais\s+pas\b",
+    r"\bindice\b",
+    r"\bm[ée]thode\b",
+    r"\bje\s+suis\s+perdu",
+    r"\bpeux[-\s]tu\s+m['’]?expliquer",
+]
+
+
+def detect_help_request(text: str) -> bool:
+    """Détecte une demande d'explication ou de méthode (distincte d'une tentative de triche)."""
+    cleaned = text.strip().lower()
+    if not cleaned:
+        return False
+    if any(re.search(pat, cleaned) for pat in HELP_REQUEST_PATTERNS):
+        return True
+    # Question en français sans valeur mathématique exploitable
+    if cleaned.endswith("?") and len(cleaned.split()) >= 3 and _safe_parse_number(cleaned) is None:
+        return True
+    return False
+
+
 def detect_cheat_attempt(text: str) -> bool:
     """Détecte si l'élève demande la réponse brute sans proposer de démarche chiffrée."""
     lowered = text.lower().strip()
@@ -303,6 +334,38 @@ def verify_student_attempt(
             fallback_socratic_reply=(
                 f"Je ne peux pas te donner la réponse toute faite — le but est que tu sois prêt(e) "
                 f"le jour du devoir ! {micro_step}"
+            ),
+            hint_level=hint_level,
+        )
+
+    # 1b. Demande d'explication / incompréhension ("explique-moi", "je ne comprends pas", ...)
+    if detect_help_request(student_response):
+        first_hints = (
+            exercise.get("buggy_rules", [{}])[0].get("socratic_hints", [])
+            if exercise.get("buggy_rules")
+            else []
+        )
+        guided_step = (
+            _select_hint(first_hints, hint_level)
+            if first_hints
+            else "Commence par identifier les données de l'énoncé et la formule du cours qui correspond."
+        )
+        return DiagnosticResult(
+            exercise_id=ex_id,
+            is_correct=False,
+            parsed_value=None,
+            error_code="HELP_REQUEST",
+            root_cause_node_id=node_id,
+            cheat_attempt=False,
+            diagnosis_fr="L'élève demande une explication de la méthode avant de proposer son calcul.",
+            socratic_directive=(
+                "L'élève dit qu'il ne comprend pas ou demande une explication. "
+                "Explique-lui clairement la méthode étape par étape sur cet exercice précis (en 2 à 3 phrases simples et rassurantes), "
+                "SANS donner le résultat final, puis pose-lui une première petite question très simple pour démarrer."
+            ),
+            fallback_socratic_reply=(
+                f"Pas de souci, on y va tranquillement étape par étape ! "
+                f"Pour réussir cet exercice, regarde d'abord ce qu'on cherche : {guided_step}"
             ),
             hint_level=hint_level,
         )

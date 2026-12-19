@@ -300,6 +300,31 @@ export function isCheatAttempt(text: string): boolean {
   return CHEAT_PATTERNS.some((rx) => rx.test(trimmed));
 }
 
+
+const HELP_REQUEST_PATTERNS: RegExp[] = [
+  /\bexplique/i,
+  /\bcomprends?\s+pas\b/i,
+  /\bpas\s+compris\b/i,
+  /\bbloqu[ée]e?\b/i,
+  /\baide[zr]?\b/i,
+  /\bcomment\s+(faire|on|je|calculer|trouver|r[ée]soudre)\b/i,
+  /\bpourquoi\b/i,
+  /\bje\s+ne?\s*sais\s+pas\b/i,
+  /\bindice\b/i,
+  /\bm[ée]thode\b/i,
+  /\bje\s+suis\s+perdu/i,
+];
+
+function isHelpRequest(text: string): boolean {
+  const cleaned = text.trim();
+  if (!cleaned) return false;
+  if (HELP_REQUEST_PATTERNS.some((rx) => rx.test(cleaned))) return true;
+  if (cleaned.endsWith('?') && cleaned.split(/\s+/).length >= 3 && !/\d/.test(cleaned)) {
+    return true;
+  }
+  return false;
+}
+
 function buildCheatReply(exercise: Exercise): string {
   const firstHint =
     exercise.buggy_rules[0]?.socratic_hints[0] ??
@@ -329,6 +354,30 @@ export function evaluateAttemptOffline(
       tutor_reply: buildCheatReply(exercise),
       error_summary_fr: null,
       recommendation: null,
+      protege_challenge: null,
+    };
+  }
+
+  // 1b. Demande d'explication / incompréhension
+  if (isHelpRequest(trimmed)) {
+    const clamped = Math.min(3, Math.max(1, hintLevel));
+    const guidedHint =
+      exercise.buggy_rules[0]?.socratic_hints[clamped - 1] ??
+      exercise.buggy_rules[0]?.socratic_hints[0] ??
+      "Commence par identifier les données de l'énoncé et la formule du cours adaptée.";
+    return {
+      exercise_id: exercise.id,
+      is_correct: false,
+      cheat_attempt: false,
+      hint_level: clamped,
+      tutor_reply: `Pas de souci, on y va étape par étape ! ${guidedHint}`,
+      error_summary_fr: null,
+      recommendation: {
+        target_node_id: exercise.node_id,
+        action: 'remediate_way_2',
+        reason_simple_fr:
+          'Si le cours reste flou, ouvre « Ré-expliquer autrement » ou le cours animé avant de reprendre.',
+      },
       protege_challenge: null,
     };
   }

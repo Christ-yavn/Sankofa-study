@@ -242,3 +242,23 @@ def test_mr_kassi_franc_real_class_sync_vs_prof_kouassi_simulation() -> None:
     pdf_real = client.get("/api/teacher/worksheets/pdf?scope=real")
     assert pdf_real.status_code == 200
     assert pdf_real.content.startswith(b"%PDF")
+
+
+def test_help_request_explique_moi_returns_guided_explanation() -> None:
+    """Quand l'élève dit 'explique-moi' ou 'je ne comprends pas', le tuteur guide sans dire 'formule non reconnue'."""
+    for phrase in ("Eurh explique moi", "Je ne comprends pas comment faire", "Comment calculer ça ?"):
+        resp = client.post(
+            "/api/tutor/submit-attempt",
+            json={
+                "student_id": "STD_KOUADIO_CHRIST",
+                "exercise_id": "EX_L2_02",
+                "student_response": phrase,
+                "hint_level": 1,
+            },
+        )
+        assert resp.status_code == 200
+        body = resp.json()
+        assert body["diagnostic"]["error_code"] == "HELP_REQUEST"
+        assert body["diagnostic"]["cheat_attempt"] is False
+        assert "Je n'ai pas reconnu de valeur" not in body["tutor_reply"]
+        assert len(body["tutor_reply"]) > 20
