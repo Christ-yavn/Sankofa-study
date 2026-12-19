@@ -1,15 +1,21 @@
 import React, { useState } from 'react';
-import { ArrowLeft, ArrowRight, Eye, EyeOff, Lock, User } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Eye, EyeOff, GraduationCap, Lock, User } from 'lucide-react';
 import { loginUser, registerUser } from '../../api/client';
-import type { AuthUser } from '../../types/curriculum';
+import type { AuthUser, UserRole } from '../../types/curriculum';
 
 interface AuthPageProps {
   onAuthenticated: (user: AuthUser) => void;
   onBackToLanding: () => void;
+  initialRole?: UserRole;
 }
 
-export const AuthPage: React.FC<AuthPageProps> = ({ onAuthenticated, onBackToLanding }) => {
+export const AuthPage: React.FC<AuthPageProps> = ({
+  onAuthenticated,
+  onBackToLanding,
+  initialRole = 'student',
+}) => {
   const [mode, setMode] = useState<'login' | 'register'>('login');
+  const [role, setRole] = useState<UserRole>(initialRole);
   const [username, setUsername] = useState<string>('');
   const [password, setPassword] = useState<string>('');
   const [showPassword, setShowPassword] = useState<boolean>(false);
@@ -33,8 +39,8 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onAuthenticated, onBackToLan
     setSubmitting(true);
     const result =
       mode === 'login'
-        ? await loginUser(username, password)
-        : await registerUser(username, password, '1ère D');
+        ? await loginUser(username, password, role)
+        : await registerUser(username, password, '1ère D', role);
     setSubmitting(false);
 
     if (result.ok && result.user) {
@@ -86,15 +92,59 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onAuthenticated, onBackToLan
         </div>
 
         {/* Titre */}
-        <div className="mb-7 text-center">
+        <div className="mb-5 text-center">
           <h1 className="text-2xl font-extrabold tracking-tight text-[#111827] sm:text-[1.75rem]">
             {mode === 'login' ? 'Bon retour' : 'Créer un compte'}
           </h1>
           <p className="mt-1.5 text-xs font-medium tracking-wide text-[#6B7280] sm:text-sm">
             {mode === 'login'
-              ? 'Connecte-toi pour reprendre ton parcours'
+              ? role === 'teacher'
+                ? 'Connecte-toi à ton espace professeur'
+                : 'Connecte-toi pour reprendre ton parcours'
+              : role === 'teacher'
+              ? 'Crée ton compte professeur Sankofa Study'
               : 'Rejoins Sankofa Study en quelques secondes'}
           </p>
+        </div>
+
+        {/* Sélecteur de rôle Élève / Professeur */}
+        <div
+          role="group"
+          aria-label="Choisir le type de compte"
+          className="mb-5 grid grid-cols-2 gap-2 rounded-full border border-[#E2E8F0] bg-[#F1F5F9] p-1"
+        >
+          <button
+            type="button"
+            aria-pressed={role === 'student'}
+            onClick={() => {
+              setRole('student');
+              setError(null);
+            }}
+            className={`inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-2 text-xs font-extrabold transition ${
+              role === 'student'
+                ? 'bg-[#111827] text-[#FFD700] shadow-xs'
+                : 'text-[#4B5563] hover:text-[#111827]'
+            }`}
+          >
+            <User className="h-3.5 w-3.5" />
+            Élève
+          </button>
+          <button
+            type="button"
+            aria-pressed={role === 'teacher'}
+            onClick={() => {
+              setRole('teacher');
+              setError(null);
+            }}
+            className={`inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-2 text-xs font-extrabold transition ${
+              role === 'teacher'
+                ? 'bg-[#111827] text-[#FFD700] shadow-xs'
+                : 'text-[#4B5563] hover:text-[#111827]'
+            }`}
+          >
+            <GraduationCap className="h-3.5 w-3.5" />
+            Professeur
+          </button>
         </div>
 
         {/* Formulaire strictement Nom d'utilisateur + Mot de passe (zéro bouton social) */}
@@ -189,7 +239,9 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onAuthenticated, onBackToLan
             className="text-xs font-bold text-[#374151] underline-offset-4 transition hover:text-[#111827] hover:underline"
           >
             {mode === 'login'
-              ? 'Pas encore de compte ? Créer un compte élève'
+              ? role === 'teacher'
+                ? 'Pas encore de compte ? Créer un compte professeur'
+                : 'Pas encore de compte ? Créer un compte élève'
               : 'Déjà un compte ? Se connecter'}
           </button>
 

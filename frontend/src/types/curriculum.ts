@@ -14,11 +14,13 @@ export type LessonStep = 'video' | 'thermometer' | 'pdf' | 'td' | 'summary';
 
 export type MainTab = 'landing' | 'auth' | 'courses' | 'teacher' | 'admin';
 
+export type UserRole = 'student' | 'teacher';
+
 export interface AuthUser {
   id?: number;
   username: string;
   display_name: string;
-  role: 'STUDENT' | 'TEACHER' | 'ADMIN' | string;
+  role: UserRole | 'STUDENT' | 'TEACHER' | 'ADMIN' | string;
   classe: string;
   student_id: string;
 }

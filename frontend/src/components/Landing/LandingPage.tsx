@@ -14,6 +14,7 @@ import {
   Sparkles,
   Trophy,
 } from 'lucide-react';
+import { normalizeUserRole } from '../../api/client';
 import type { AuthUser } from '../../types/curriculum';
 import { SankofaLogo } from '../Layout/SankofaLogo';
 
@@ -55,8 +56,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
     return () => observer.disconnect();
   }, []);
 
+  const isLoggedInStudent = Boolean(currentUser && normalizeUserRole(currentUser.role) === 'student');
+  const isLoggedInTeacher = Boolean(currentUser && normalizeUserRole(currentUser.role) === 'teacher');
+
   const handleStudentEntry = () => {
-    if (currentUser || !onOpenAuth) {
+    if (isLoggedInTeacher) {
+      onOpenTeacher();
+    } else if (currentUser || !onOpenAuth) {
       onOpenStudent();
     } else {
       onOpenAuth();
@@ -111,13 +117,15 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           </nav>
 
           <div className="flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={onOpenTeacher}
-              className="sankofa-nav-pill hidden border border-white/20 px-4 py-2 text-xs font-bold text-white sm:inline-flex sm:text-sm"
-            >
-              Espace Prof
-            </button>
+            {!isLoggedInStudent && (
+              <button
+                type="button"
+                onClick={onOpenTeacher}
+                className="sankofa-nav-pill hidden border border-white/20 px-4 py-2 text-xs font-bold text-white sm:inline-flex sm:text-sm"
+              >
+                Espace Prof
+              </button>
+            )}
             <button
               type="button"
               onClick={handleStudentEntry}
@@ -169,14 +177,16 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   {currentUser ? 'Accéder à mes cours' : 'Commencer maintenant'}
                   <ArrowRight className="h-4 w-4" />
                 </button>
-                <button
-                  type="button"
-                  onClick={onOpenTeacher}
-                  className="sankofa-glow-btn-dark inline-flex items-center gap-2 border-2 border-[#111827] bg-white px-6 py-3.5 text-sm font-bold text-[#111827] hover:bg-[#111827] hover:text-[#FFD700]"
-                >
-                  <GraduationCap className="h-4 w-4" />
-                  Espace Professeur
-                </button>
+                {!isLoggedInStudent && (
+                  <button
+                    type="button"
+                    onClick={onOpenTeacher}
+                    className="sankofa-glow-btn-dark inline-flex items-center gap-2 border-2 border-[#111827] bg-white px-6 py-3.5 text-sm font-bold text-[#111827] hover:bg-[#111827] hover:text-[#FFD700]"
+                  >
+                    <GraduationCap className="h-4 w-4" />
+                    Espace Professeur
+                  </button>
+                )}
               </div>
             </div>
 
@@ -501,15 +511,17 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   et exportez des fiches d&apos;exercices prêtes à imprimer.
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={onOpenTeacher}
-                className="sankofa-glow-btn-dark inline-flex shrink-0 items-center justify-center gap-2 bg-[#111827] px-6 py-3.5 text-sm font-extrabold text-[#FFD700]"
-              >
-                <GraduationCap className="h-4 w-4" />
-                Ouvrir l&apos;Espace Professeur
-                <ArrowRight className="h-4 w-4" />
-              </button>
+              {!isLoggedInStudent && (
+                <button
+                  type="button"
+                  onClick={onOpenTeacher}
+                  className="sankofa-glow-btn-dark inline-flex shrink-0 items-center justify-center gap-2 bg-[#111827] px-6 py-3.5 text-sm font-extrabold text-[#FFD700]"
+                >
+                  <GraduationCap className="h-4 w-4" />
+                  Ouvrir l&apos;Espace Professeur
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              )}
             </div>
           </div>
         </section>
@@ -541,13 +553,15 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               >
                 Espace Élève
               </button>
-              <button
-                type="button"
-                onClick={onOpenTeacher}
-                className="sankofa-nav-pill px-3 py-1.5"
-              >
-                Espace Professeur
-              </button>
+              {!isLoggedInStudent && (
+                <button
+                  type="button"
+                  onClick={onOpenTeacher}
+                  className="sankofa-nav-pill px-3 py-1.5"
+                >
+                  Espace Professeur
+                </button>
+              )}
               <button
                 type="button"
                 onClick={onOpenAdmin}

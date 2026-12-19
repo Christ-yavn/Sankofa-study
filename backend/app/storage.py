@@ -150,7 +150,7 @@ class Storage:
                     username TEXT NOT NULL UNIQUE COLLATE NOCASE,
                     display_name TEXT NOT NULL,
                     password_hash TEXT NOT NULL,
-                    role TEXT NOT NULL DEFAULT 'STUDENT',
+                    role TEXT NOT NULL DEFAULT 'student',
                     classe TEXT NOT NULL DEFAULT '1ère D',
                     student_id TEXT NOT NULL UNIQUE,
                     created_at REAL NOT NULL
@@ -186,6 +186,19 @@ class Storage:
                 )
             if "resolved_at" not in cols:
                 conn.execute("ALTER TABLE student_contestations ADD COLUMN resolved_at REAL")
+
+            # Migration douce sur la colonne `role` de la table `users`
+            user_cols = {
+                row["name"]
+                for row in conn.execute("PRAGMA table_info(users)").fetchall()
+            }
+            if "role" not in user_cols:
+                conn.execute(
+                    "ALTER TABLE users ADD COLUMN role TEXT NOT NULL DEFAULT 'student'"
+                )
+            conn.execute(
+                "UPDATE users SET role = LOWER(role) WHERE role IN ('STUDENT', 'TEACHER', 'ADMIN')"
+            )
 
             count = conn.execute("SELECT COUNT(*) FROM students").fetchone()[0]
             if count == 0:
@@ -541,7 +554,7 @@ class Storage:
         }
 
     def _ensure_default_real_users(self, conn: sqlite3.Connection) -> None:
-        """Assure l'existence des comptes élèves pré-remplis en SQLite sans mot de passe en clair."""
+        """Assure l'existence des comptes démo (2 élèves + 1 professeur) sans mot de passe en clair."""
         now = time.time()
         default_password_hash = os.getenv(
             "DEMO_STUDENT_PASSWORD_HASH",
@@ -550,6 +563,9 @@ class Storage:
         default_real_students = [
             ("Kouadio Christ", "STD_KOUADIO_CHRIST"),
             ("Amani Pierre", "STD_AMANI_PIERRE"),
+        ]
+        default_teachers = [
+            ("Prof Kouassi", "TCH_PROF_KOUASSI"),
         ]
         initial_bkt = {
             "L2_V1": {"alpha": 2.0, "beta": 2.0, "consecutive_failures": 0, "next_review_days": 1.0},
@@ -578,9 +594,22 @@ class Storage:
                 conn.execute(
                     """
                     INSERT INTO users (username, display_name, password_hash, role, classe, student_id, created_at)
-                    VALUES (?, ?, ?, 'STUDENT', '1ère D', ?, ?)
+                    VALUES (?, ?, ?, 'student', '1ère D', ?, ?)
                     """,
                     (full_name, full_name, default_password_hash, student_id, now),
+                )
+        for full_name, teacher_id in default_teachers:
+            existing = conn.execute(
+                "SELECT id FROM users WHERE username = ? COLLATE NOCASE",
+                (full_name,),
+            ).fetchone()
+            if not existing:
+                conn.execute(
+                    """
+                    INSERT INTO users (username, display_name, password_hash, role, classe, student_id, created_at)
+                    VALUES (?, ?, ?, 'teacher', '1ère D', ?, ?)
+                    """,
+                    (full_name, full_name, default_password_hash, teacher_id, now),
                 )
 
     def get_student_node_progress(self, student_id: str) -> dict[str, dict[str, Any]]:
@@ -644,19 +673,26 @@ class Storage:
                 "lastUpdatedAt": int(now * 1000),
             }
 
+    @staticmethod
+    def normalize_role(role: Optional[str]) -> str:
+        raw = (role or "student").strip().lower()
+        return "teacher" if raw == "teacher" else "student"
+
     def register_user(
         self,
         username: str,
         password: str,
         classe: str = "1ère D",
-        role: str = "STUDENT",
+        role: str = "student",
     ) -> tuple[Optional[dict[str, Any]], Optional[str]]:
         clean_name = " ".join(username.strip().split())
         if len(clean_name) < 2:
             return None, "Le nom d'utilisateur doit contenir au moins 2 caractères."
+        normalized_role = self.normalize_role(role)
         now = time.time()
         slug = "".join(ch if ch.isalnum() else "_" for ch in clean_name.upper()).strip("_")[:24] or "USER"
-        student_id = f"STD_{slug}_{int(now) % 10000}"
+        prefix = "TCH" if normalized_role == "teacher" else "STD"
+        student_id = f"{prefix}_{slug}_{int(now) % 10000}"
 
         with self.connect() as conn:
             exists = conn.execute(
@@ -666,30 +702,31 @@ class Storage:
             if exists:
                 return None, "Ce nom d'utilisateur existe déjà. Choisis-en un autre ou connecte-toi."
 
-            initial_bkt = {
-                "L2_V1": {"alpha": 2.0, "beta": 2.0, "consecutive_failures": 0, "next_review_days": 1.0},
-                "L2_V2": {"alpha": 2.0, "beta": 2.0, "consecutive_failures": 0, "next_review_days": 1.0},
-                "L2_V3": {"alpha": 2.0, "beta": 2.0, "consecutive_failures": 0, "next_review_days": 1.0},
-                "L5_V1": {"alpha": 2.0, "beta": 2.0, "consecutive_failures": 0, "next_review_days": 1.0},
-                "L5_V2": {"alpha": 2.0, "beta": 2.0, "consecutive_failures": 0, "next_review_days": 1.0},
-                "L5_V3": {"alpha": 2.0, "beta": 2.0, "consecutive_failures": 0, "next_review_days": 1.0},
-            }
-            conn.execute(
-                """
-                INSERT OR IGNORE INTO students (
-                    student_id, is_synthetic, classe, zone, archetype,
-                    sessions_last_14d, mean_mastery, dropout_risk,
-                    risk_signals_json, recommended_remediation_node, bkt_json, badges_json, updated_at
-                ) VALUES (?, 0, ?, 'urbain', 'real_student', 1, 0.50, 'LOW', '[]', 'L2_V1', ?, '[]', ?)
-                """,
-                (student_id, classe, json.dumps(initial_bkt, ensure_ascii=False), now),
-            )
+            if normalized_role == "student":
+                initial_bkt = {
+                    "L2_V1": {"alpha": 2.0, "beta": 2.0, "consecutive_failures": 0, "next_review_days": 1.0},
+                    "L2_V2": {"alpha": 2.0, "beta": 2.0, "consecutive_failures": 0, "next_review_days": 1.0},
+                    "L2_V3": {"alpha": 2.0, "beta": 2.0, "consecutive_failures": 0, "next_review_days": 1.0},
+                    "L5_V1": {"alpha": 2.0, "beta": 2.0, "consecutive_failures": 0, "next_review_days": 1.0},
+                    "L5_V2": {"alpha": 2.0, "beta": 2.0, "consecutive_failures": 0, "next_review_days": 1.0},
+                    "L5_V3": {"alpha": 2.0, "beta": 2.0, "consecutive_failures": 0, "next_review_days": 1.0},
+                }
+                conn.execute(
+                    """
+                    INSERT OR IGNORE INTO students (
+                        student_id, is_synthetic, classe, zone, archetype,
+                        sessions_last_14d, mean_mastery, dropout_risk,
+                        risk_signals_json, recommended_remediation_node, bkt_json, badges_json, updated_at
+                    ) VALUES (?, 0, ?, 'urbain', 'real_student', 1, 0.50, 'LOW', '[]', 'L2_V1', ?, '[]', ?)
+                    """,
+                    (student_id, classe, json.dumps(initial_bkt, ensure_ascii=False), now),
+                )
             cur = conn.execute(
                 """
                 INSERT INTO users (username, display_name, password_hash, role, classe, student_id, created_at)
                 VALUES (?, ?, ?, ?, ?, ?, ?)
                 """,
-                (clean_name, clean_name, hash_password(password), role, classe, student_id, now),
+                (clean_name, clean_name, hash_password(password), normalized_role, classe, student_id, now),
             )
             user_id = cur.lastrowid
             token = generate_session_token()
@@ -703,13 +740,18 @@ class Storage:
                     "id": user_id,
                     "username": clean_name,
                     "display_name": clean_name,
-                    "role": role,
+                    "role": normalized_role,
                     "classe": classe,
                     "student_id": student_id,
                 },
             }, None
 
-    def authenticate_user(self, username: str, password: str) -> Optional[dict[str, Any]]:
+    def authenticate_user(
+        self,
+        username: str,
+        password: str,
+        expected_role: Optional[str] = None,
+    ) -> Optional[dict[str, Any]]:
         clean_name = " ".join(username.strip().split())
         with self.connect() as conn:
             row = conn.execute(
@@ -717,6 +759,9 @@ class Storage:
                 (clean_name,),
             ).fetchone()
             if not row or not verify_password(password, row["password_hash"]):
+                return None
+            actual_role = self.normalize_role(row["role"])
+            if expected_role and self.normalize_role(expected_role) != actual_role:
                 return None
             token = generate_session_token()
             conn.execute(
@@ -729,7 +774,7 @@ class Storage:
                     "id": row["id"],
                     "username": row["username"],
                     "display_name": row["display_name"],
-                    "role": row["role"],
+                    "role": actual_role,
                     "classe": row["classe"],
                     "student_id": row["student_id"],
                 },
@@ -748,7 +793,11 @@ class Storage:
                 """,
                 (token,),
             ).fetchone()
-            return dict(row) if row else None
+            if not row:
+                return None
+            data = dict(row)
+            data["role"] = self.normalize_role(data.get("role"))
+            return data
 
     def logout_token(self, token: str) -> None:
         if not token:

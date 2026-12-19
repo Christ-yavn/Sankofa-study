@@ -11,11 +11,28 @@ describe('Tâche 5 — Espace Professeur, Administration / Jury & Zéro Placehol
     expect(fs.existsSync(placeholdersDir)).toBe(false);
   });
 
-  it('impose le bandeau DONNÉES SYNTHÉTIQUES dans TeacherSpace', () => {
+  it('impose le bandeau DONNÉES SYNTHÉTIQUES dans TeacherSpace sans double puce ●', () => {
     const teacherPath = path.resolve(__dirname, '../components/TeacherSpace/TeacherSpace.tsx');
     const content = fs.readFileSync(teacherPath, 'utf-8');
     expect(content).toContain('DONNÉES SYNTHÉTIQUES');
     expect(content).toContain('80 élèves');
+    expect(content).not.toContain("'● Backend");
+    expect(content).not.toContain("'● Mode Hors-Ligne");
+  });
+
+  it('traduit les statuts de supervision professeur en français dans TeacherSupervisionPanel', () => {
+    const supPath = path.resolve(__dirname, '../components/TeacherSpace/TeacherSupervisionPanel.tsx');
+    const content = fs.readFileSync(supPath, 'utf-8');
+    expect(content).toContain('Validé par le prof');
+    expect(content).toContain('Modifié par le prof');
+    expect(content).toContain('Bloqué par le prof');
+  });
+
+  it('comptabilise tdCompleted et protegeConsolidated dans StudentDashboard', () => {
+    const dashPath = path.resolve(__dirname, '../components/Curriculum/StudentDashboard.tsx');
+    const content = fs.readFileSync(dashPath, 'utf-8');
+    expect(content).toContain('tdCompleted');
+    expect(content).toContain('protegeConsolidated');
   });
 
   it('charge des résultats réels valides (A/B, audit de biais, modèle économique) dans frontend/src/data/', () => {

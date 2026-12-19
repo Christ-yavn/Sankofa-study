@@ -10,6 +10,12 @@ interface TeacherSupervisionPanelProps {
 
 type OverrideStatus = 'VALIDATED_BY_TEACHER' | 'EDITED_BY_TEACHER' | 'INVALIDATED_BY_TEACHER';
 
+const STATUS_LABELS: Record<OverrideStatus, string> = {
+  VALIDATED_BY_TEACHER: 'Validé par le prof',
+  EDITED_BY_TEACHER: 'Modifié par le prof',
+  INVALIDATED_BY_TEACHER: 'Bloqué par le prof',
+};
+
 interface SupervisedItem {
   entityId: string;
   kind: 'Capsule Vidéo' | 'Exercice TD';
@@ -139,7 +145,7 @@ export const TeacherSupervisionPanel: React.FC<TeacherSupervisionPanelProps> = (
                     {item.kind}
                   </span>
                   <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-extrabold ${badgeClass}`}>
-                    {item.status}
+                    {STATUS_LABELS[item.status]}
                   </span>
                   <h3 className="mt-1.5 text-sm font-extrabold text-[#111827]">{item.title}</h3>
                 </div>

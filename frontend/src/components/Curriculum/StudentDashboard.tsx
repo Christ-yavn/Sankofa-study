@@ -22,9 +22,12 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
 
   const stats = useMemo(() => {
     const allNodes = chapters.flatMap((c) => c.nodes);
-    const doneNodes = allNodes.filter(
-      (nid) => progressMap[nid]?.videoCompleted || progressMap[nid]?.thermometerPassed
-    ).length;
+    const doneNodes = allNodes.filter((nid) => {
+      const p = progressMap[nid];
+      return Boolean(
+        p?.videoCompleted || p?.thermometerPassed || p?.tdCompleted || p?.protegeConsolidated
+      );
+    }).length;
     const pct = allNodes.length > 0 ? Math.round((doneNodes / allNodes.length) * 100) : 0;
     return { totalChapters: chapters.length, doneNodes, totalNodes: allNodes.length, pct };
   }, [chapters, progressMap]);
@@ -74,8 +77,9 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
                 {stats.doneNodes} / {stats.totalNodes} modules complétés
               </p>
             </div>
-            <div className="h-14 w-14 rounded-full border-4 border-[#FFD700] bg-[#111827] text-center leading-[48px] text-xs font-extrabold text-[#FFD700]">
-              {stats.totalChapters} leçons
+            <div className="flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-full border-4 border-[#FFD700] bg-[#111827] leading-tight text-[#FFD700]">
+              <span className="text-base font-extrabold">{stats.totalChapters}</span>
+              <span className="text-[10px] font-bold">leçons</span>
             </div>
           </div>
         </div>
@@ -102,9 +106,12 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
       {/* Grille des 14 leçons en cartes encadrées Kaggle */}
       <section className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
         {filteredChapters.map((chapter) => {
-          const completedInChapter = chapter.nodes.filter(
-            (nid) => progressMap[nid]?.videoCompleted || progressMap[nid]?.thermometerPassed
-          ).length;
+          const completedInChapter = chapter.nodes.filter((nid) => {
+            const p = progressMap[nid];
+            return Boolean(
+              p?.videoCompleted || p?.thermometerPassed || p?.tdCompleted || p?.protegeConsolidated
+            );
+          }).length;
           const allDone =
             chapter.nodes.length > 0 && completedInChapter === chapter.nodes.length;
 

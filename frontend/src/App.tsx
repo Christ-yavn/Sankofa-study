@@ -10,6 +10,7 @@ import {
   getStoredAuthUser,
   localCurriculum,
   logoutUser,
+  normalizeUserRole,
   startBackendKeepAlive,
 } from './api/client';
 import { AuthPage } from './components/Auth/AuthPage';
@@ -48,12 +49,14 @@ import type {
   MainTab,
   ReexplainResult,
   StudentContestationRecord,
+  UserRole,
 } from './types/curriculum';
 
 export const App: React.FC = () => {
   const [curriculum, setCurriculum] = useState<CurriculumData>(localCurriculum);
   const [currentUser, setCurrentUser] = useState<AuthUser | null>(() => getStoredAuthUser());
   const [activeTab, setActiveTab] = useState<MainTab>('landing');
+  const [authInitialRole, setAuthInitialRole] = useState<UserRole>('student');
   const [studentViewMode, setStudentViewMode] = useState<'dashboard' | 'lesson'>('dashboard');
   const [selectedChapterId, setSelectedChapterId] = useState<string>('L1');
   const [selectedNodeId, setSelectedNodeId] = useState<string>('L1_V1');
@@ -96,7 +99,16 @@ export const App: React.FC = () => {
     const stopKeepAlive = startBackendKeepAlive();
 
     fetchCurrentUser().then((user) => {
-      if (active) setCurrentUser(user);
+      if (!active) return;
+      setCurrentUser(user);
+      if (user) {
+        const role = normalizeUserRole(user.role);
+        setActiveTab((prev) => {
+          if (role === 'student' && prev === 'teacher') return 'courses';
+          if (role === 'teacher' && prev === 'courses') return 'teacher';
+          return prev;
+        });
+      }
     });
     fetchCurriculumResilient().then((data) => {
       if (active && data?.chapters?.length) {
@@ -304,8 +316,32 @@ export const App: React.FC = () => {
   };
 
   const handleSelectTab = (tab: MainTab) => {
-    setActiveTab(tab);
     setMobileMenuOpen(false);
+    const role = currentUser ? normalizeUserRole(currentUser.role) : null;
+
+    if (tab === 'teacher') {
+      if (!currentUser) {
+        setAuthInitialRole('teacher');
+        setActiveTab('auth');
+        return;
+      }
+      if (role !== 'teacher') {
+        setStudentViewMode('dashboard');
+        setActiveTab('courses');
+        return;
+      }
+    }
+
+    if (tab === 'courses' && role === 'teacher') {
+      setActiveTab('teacher');
+      return;
+    }
+
+    if (tab === 'auth') {
+      setAuthInitialRole('student');
+    }
+
+    setActiveTab(tab);
     if (tab === 'courses') {
       refreshCurriculumAndFeedback();
     }
@@ -313,10 +349,16 @@ export const App: React.FC = () => {
 
   const handleAuthenticated = (user: AuthUser) => {
     setCurrentUser(user);
-    setStudentViewMode('dashboard');
-    setActiveTab('courses');
+    if (normalizeUserRole(user.role) === 'teacher') {
+      setActiveTab('teacher');
+    } else {
+      setStudentViewMode('dashboard');
+      setActiveTab('courses');
+    }
     refreshCurriculumAndFeedback();
   };
+
+  const isTeacher = Boolean(currentUser && normalizeUserRole(currentUser.role) === 'teacher');
 
   const handleLogout = () => {
     void logoutUser();
@@ -358,6 +400,7 @@ export const App: React.FC = () => {
     return (
       <div className={rootClasses}>
         <AuthPage
+          initialRole={authInitialRole}
           onAuthenticated={handleAuthenticated}
           onBackToLanding={() => handleSelectTab('landing')}
         />
@@ -378,16 +421,20 @@ export const App: React.FC = () => {
         onLogout={handleLogout}
       />
 
-      {activeTab === 'teacher' && (
+      {activeTab === 'teacher' && isTeacher && (
         <TeacherSpace
           curriculum={curriculum}
           onBackToCourses={() => handleSelectTab('courses')}
           onCurriculumUpdated={refreshCurriculumAndFeedback}
+          hideBackToCourses
         />
       )}
 
       {activeTab === 'admin' && (
-        <AdminSpace curriculum={curriculum} onBackToCourses={() => handleSelectTab('courses')} />
+        <AdminSpace
+          curriculum={curriculum}
+          onBackToCourses={() => handleSelectTab(isTeacher ? 'teacher' : 'courses')}
+        />
       )}
 
       {activeTab === 'courses' && (

@@ -11,6 +11,7 @@ import type {
   ProtegeEvaluation,
   ReexplainResult,
   StudentContestationRecord,
+  UserRole,
   VisualTemplateType,
 } from '../types/curriculum';
 
@@ -20,12 +21,16 @@ const DEFAULT_STUDENT_ID = 'STD_KOUADIO_CHRIST';
 const AUTH_TOKEN_KEY = 'sankofa_auth_token';
 const AUTH_USER_KEY = 'sankofa_auth_user';
 
+export function normalizeUserRole(role?: string | null): UserRole {
+  return String(role || 'student').trim().toLowerCase() === 'teacher' ? 'teacher' : 'student';
+}
+
 const OFFLINE_SEEDED_USERS: Record<string, AuthUser> = {
   'kouadio christ': {
     id: 1,
     username: 'Kouadio Christ',
     display_name: 'Kouadio Christ',
-    role: 'STUDENT',
+    role: 'student',
     classe: '1ère D',
     student_id: 'STD_KOUADIO_CHRIST',
   },
@@ -33,9 +38,17 @@ const OFFLINE_SEEDED_USERS: Record<string, AuthUser> = {
     id: 2,
     username: 'Amani Pierre',
     display_name: 'Amani Pierre',
-    role: 'STUDENT',
+    role: 'student',
     classe: '1ère D',
     student_id: 'STD_AMANI_PIERRE',
+  },
+  'prof kouassi': {
+    id: 3,
+    username: 'Prof Kouassi',
+    display_name: 'Prof Kouassi',
+    role: 'teacher',
+    classe: '1ère D',
+    student_id: 'TCH_PROF_KOUASSI',
   },
 };
 
@@ -53,7 +66,8 @@ export function getStoredAuthUser(): AuthUser | null {
   try {
     const raw = window.localStorage.getItem(AUTH_USER_KEY);
     if (!raw) return null;
-    return JSON.parse(raw) as AuthUser;
+    const parsed = JSON.parse(raw) as AuthUser;
+    return { ...parsed, role: normalizeUserRole(parsed.role) };
   } catch {
     return null;
   }
@@ -62,8 +76,9 @@ export function getStoredAuthUser(): AuthUser | null {
 export function saveAuthSession(token: string, user: AuthUser): void {
   if (typeof window === 'undefined') return;
   try {
+    const normalized: AuthUser = { ...user, role: normalizeUserRole(user.role) };
     window.localStorage.setItem(AUTH_TOKEN_KEY, token);
-    window.localStorage.setItem(AUTH_USER_KEY, JSON.stringify(user));
+    window.localStorage.setItem(AUTH_USER_KEY, JSON.stringify(normalized));
   } catch {
     // Ignorer quota storage
   }
@@ -171,36 +186,44 @@ export function sha256Hex(input: string): string {
 
 export async function loginUser(
   username: string,
-  password: string
+  password: string,
+  role: UserRole = 'student'
 ): Promise<{ ok: boolean; user?: AuthUser; error?: string }> {
   const cleanName = username.trim().replace(/\s+/g, ' ');
+  const normalizedRole = normalizeUserRole(role);
   try {
     const res = await fetchWithTimeout(
       `${API_BASE}/api/auth/login`,
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username: cleanName, password }),
+        body: JSON.stringify({ username: cleanName, password, role: normalizedRole }),
       },
-      4500
+      12000
     );
     if (res.ok) {
       const data = (await res.json()) as { token: string; user: AuthUser };
-      saveAuthSession(data.token, data.user);
-      return { ok: true, user: data.user };
+      const normalizedUser: AuthUser = { ...data.user, role: normalizeUserRole(data.user.role) };
+      saveAuthSession(data.token, normalizedUser);
+      return { ok: true, user: normalizedUser };
     }
     const errData = (await res.json().catch(() => ({}))) as { detail?: string };
     return { ok: false, error: errData.detail || 'Identifiants incorrects.' };
   } catch {
     // Repli hors-ligne par comparaison de hash SHA-256 (zéro mot de passe en clair dans le code source)
     const seeded = OFFLINE_SEEDED_USERS[cleanName.toLowerCase()];
-    if (seeded && sha256Hex(password) === OFFLINE_DEMO_PASSWORD_SHA256) {
+    if (
+      seeded &&
+      normalizeUserRole(seeded.role) === normalizedRole &&
+      sha256Hex(password) === OFFLINE_DEMO_PASSWORD_SHA256
+    ) {
       saveAuthSession(`offline_${seeded.student_id.toLowerCase()}`, seeded);
       return { ok: true, user: seeded };
     }
     return {
       ok: false,
-      error: "Serveur hors-ligne. Vérifie tes identifiants ou crée un profil local ci-dessous.",
+      error:
+        "Serveur hors-ligne. Vérifie ton rôle (Élève / Professeur) et tes identifiants, ou crée un profil local.",
     };
   }
 }
@@ -208,35 +231,39 @@ export async function loginUser(
 export async function registerUser(
   username: string,
   password: string,
-  classe = '1ère D'
+  classe = '1ère D',
+  role: UserRole = 'student'
 ): Promise<{ ok: boolean; user?: AuthUser; error?: string }> {
   const cleanName = username.trim().replace(/\s+/g, ' ');
+  const normalizedRole = normalizeUserRole(role);
   try {
     const res = await fetchWithTimeout(
       `${API_BASE}/api/auth/register`,
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username: cleanName, password, classe }),
+        body: JSON.stringify({ username: cleanName, password, classe, role: normalizedRole }),
       },
-      4500
+      12000
     );
     if (res.ok) {
       const data = (await res.json()) as { token: string; user: AuthUser };
-      saveAuthSession(data.token, data.user);
-      return { ok: true, user: data.user };
+      const normalizedUser: AuthUser = { ...data.user, role: normalizeUserRole(data.user.role) };
+      saveAuthSession(data.token, normalizedUser);
+      return { ok: true, user: normalizedUser };
     }
     const errData = (await res.json().catch(() => ({}))) as { detail?: string };
     return { ok: false, error: errData.detail || "Impossible de créer le compte." };
   } catch {
+    const prefix = normalizedRole === 'teacher' ? 'TCH' : 'STD';
     const localUser: AuthUser = {
       username: cleanName,
       display_name: cleanName,
-      role: 'STUDENT',
+      role: normalizedRole,
       classe,
-      student_id: `STD_${cleanName.toUpperCase().replace(/[^A-Z0-9]+/g, '_')}`,
+      student_id: `${prefix}_${cleanName.toUpperCase().replace(/[^A-Z0-9]+/g, '_')}`,
     };
-    saveAuthSession('offline_local_token', localUser);
+    saveAuthSession(`offline_local_${normalizedRole}`, localUser);
     return { ok: true, user: localUser };
   }
 }
@@ -251,12 +278,13 @@ export async function fetchCurrentUser(): Promise<AuthUser | null> {
     const res = await fetchWithTimeout(
       `${API_BASE}/api/auth/me`,
       { method: 'GET', headers: { Authorization: `Bearer ${token}` } },
-      3000
+      8000
     );
     if (res.ok) {
       const data = (await res.json()) as { user: AuthUser };
-      saveAuthSession(token, data.user);
-      return data.user;
+      const normalizedUser: AuthUser = { ...data.user, role: normalizeUserRole(data.user.role) };
+      saveAuthSession(token, normalizedUser);
+      return normalizedUser;
     }
     if (res.status === 401) {
       clearAuthSession();

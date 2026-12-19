@@ -36,8 +36,8 @@ export const LiveStudentActivityPanel: React.FC<LiveStudentActivityPanelProps> =
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
   const primaryStudent =
-    liveData.active_students.find((s) => s.student_id === 'DEMO_STUDENT_001') ??
     liveData.active_students[0] ??
+    liveData.active_students.find((s) => s.student_id === 'DEMO_STUDENT_001') ??
     null;
 
   const pendingContestations = liveData.contestations.filter(

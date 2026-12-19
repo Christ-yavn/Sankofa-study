@@ -172,10 +172,11 @@ class TTSProxyRequest(BaseModel):
 class AuthLoginRequest(BaseModel):
     username: str = Field(..., min_length=2, max_length=80)
     password: str = Field(..., min_length=4, max_length=128)
+    role: Optional[Literal["student", "teacher", "STUDENT", "TEACHER"]] = None
 
 
 class AuthRegisterRequest(BaseModel):
     username: str = Field(..., min_length=2, max_length=80)
     password: str = Field(..., min_length=4, max_length=128)
     classe: str = Field(default="1ère D", max_length=40)
-    role: Literal["STUDENT", "TEACHER"] = "STUDENT"
+    role: Literal["student", "teacher", "STUDENT", "TEACHER"] = "student"

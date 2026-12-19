@@ -10,6 +10,7 @@ import {
   User,
   X,
 } from 'lucide-react';
+import { normalizeUserRole } from '../../api/client';
 import type { AccessibilitySettings, AuthUser, MainTab } from '../../types/curriculum';
 import { SankofaLogo } from './SankofaLogo';
 
@@ -51,6 +52,10 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
     onChangeA11y({ ...a11y, [key]: !a11y[key] });
   };
 
+  const userRole = currentUser ? normalizeUserRole(currentUser.role) : null;
+  const isTeacher = userRole === 'teacher';
+  const isStudent = userRole === 'student';
+
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-[#111827] text-white">
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-3 sm:px-6">
@@ -77,28 +82,32 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
           </button>
         </div>
 
-        {/* Centre : Onglets avec effet d'illumination glow au survol */}
+        {/* Centre : Navigation strictement séparée par rôle Élève / Professeur */}
         <nav aria-label="Navigation principale" className="hidden items-center gap-1.5 md:flex">
-          <button
-            type="button"
-            onClick={() => onSelectTab('courses')}
-            className={`sankofa-nav-pill inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-bold ${
-              activeTab === 'courses' ? 'sankofa-nav-pill-active' : 'text-gray-300'
-            }`}
-          >
-            <BookOpen className="h-4 w-4" />
-            Mes Cours
-          </button>
-          <button
-            type="button"
-            onClick={() => onSelectTab('teacher')}
-            className={`sankofa-nav-pill inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-bold ${
-              activeTab === 'teacher' ? 'sankofa-nav-pill-active' : 'text-gray-300'
-            }`}
-          >
-            <GraduationCap className="h-4 w-4" />
-            Espace Professeur
-          </button>
+          {!isTeacher && (
+            <button
+              type="button"
+              onClick={() => onSelectTab('courses')}
+              className={`sankofa-nav-pill inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-bold ${
+                activeTab === 'courses' ? 'sankofa-nav-pill-active' : 'text-gray-300'
+              }`}
+            >
+              <BookOpen className="h-4 w-4" />
+              Mes Cours
+            </button>
+          )}
+          {!isStudent && (
+            <button
+              type="button"
+              onClick={() => onSelectTab('teacher')}
+              className={`sankofa-nav-pill inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-bold ${
+                activeTab === 'teacher' ? 'sankofa-nav-pill-active' : 'text-gray-300'
+              }`}
+            >
+              <GraduationCap className="h-4 w-4" />
+              Espace Professeur
+            </button>
+          )}
         </nav>
 
         {/* Droite : Profil connecté + Accessibilité + Administration */}

@@ -564,29 +564,29 @@ export const MotionPlayer: React.FC<MotionPlayerProps> = ({
             progress={isPlaying ? sceneProgress : Math.max(0.75, sceneProgress)}
             isPlaying={isPlaying}
           />
+        </div>
 
-          {/* Bandeau de sous-titres synchronisés mot-à-mot sur la voix */}
-          <div className="pointer-events-none absolute inset-x-3 bottom-2.5 flex justify-center">
-            <div className="max-w-2xl rounded-xl bg-[#0B1120]/90 px-3.5 py-2 text-center text-xs leading-relaxed text-white shadow-lg ring-1 ring-white/15 backdrop-blur-sm sm:text-sm">
-              {words.map((w, idx) => {
-                const isCurrent = isPlaying && idx === highlightedWordIndex;
-                const isPast = isPlaying && idx < highlightedWordIndex;
-                return (
-                  <span
-                    key={idx}
-                    className={`inline-block transition-colors duration-75 ${
-                      isCurrent
-                        ? 'rounded-md bg-[#FFD700] px-1.5 py-0.5 font-extrabold text-[#111827] shadow-sm'
-                        : isPast
-                        ? 'px-0.5 text-white'
-                        : 'px-0.5 text-gray-300/85'
-                    }`}
-                  >
-                    {w}{' '}
-                  </span>
-                );
-              })}
-            </div>
+        {/* Bandeau de sous-titres synchronisés mot-à-mot placé sous la scène (zéro chevauchement) */}
+        <div className="border-t border-white/10 bg-[#0B1120] px-4 pt-3">
+          <div className="mx-auto max-w-3xl rounded-xl bg-white/5 px-3.5 py-2 text-center text-xs leading-relaxed text-white ring-1 ring-white/10 sm:text-sm">
+            {words.map((w, idx) => {
+              const isCurrent = isPlaying && idx === highlightedWordIndex;
+              const isPast = isPlaying && idx < highlightedWordIndex;
+              return (
+                <span
+                  key={idx}
+                  className={`inline-block transition-colors duration-75 ${
+                    isCurrent
+                      ? 'rounded-md bg-[#FFD700] px-1.5 py-0.5 font-extrabold text-[#111827] shadow-sm'
+                      : isPast
+                      ? 'px-0.5 text-white'
+                      : 'px-0.5 text-gray-300/85'
+                  }`}
+                >
+                  {w}{' '}
+                </span>
+              );
+            })}
           </div>
         </div>
 

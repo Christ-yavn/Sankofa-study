@@ -276,12 +276,18 @@ def verify_student_attempt(
 
     # 1. Bouclier Anti-Triche
     if detect_cheat_attempt(student_response):
-        micro_step = (
-            "Avant de calculer, dis-moi simplement en une phrase : dans cet énoncé, "
-            "l'ordre compte-t-il ou prend-on les éléments en même temps ?"
-            if chapter_id == "L2"
-            else "Commençons en 10 secondes : quel est d'abord le nombre total de cas possibles (Card(Ω)) ou les données de l'énoncé ?"
-        )
+        if node_id in ("L2_S0", "L2_V1"):
+            micro_step = (
+                "Commençons en 10 secondes : pour calculer Card(A ∪ B), "
+                "quels sont les éléments communs à A et B qu'il faut éviter de compter deux fois ?"
+            )
+        elif chapter_id == "L2":
+            micro_step = (
+                "Avant de calculer, dis-moi simplement en une phrase : dans cet énoncé, "
+                "l'ordre compte-t-il ou prend-on les éléments en même temps ?"
+            )
+        else:
+            micro_step = "Commençons en 10 secondes : quel est d'abord le nombre total de cas possibles (Card(Ω)) ou les données de l'énoncé ?"
         return DiagnosticResult(
             exercise_id=ex_id,
             is_correct=False,

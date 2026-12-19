@@ -26,6 +26,7 @@ def test_auth_login_seeded_student_kwadio_christ() -> None:
     body = res.json()
     assert body["token"]
     assert body["user"]["username"] == "Kouadio Christ"
+    assert body["user"]["role"] == "student"
     assert body["user"]["classe"] == "1ère D"
     assert body["user"]["student_id"] == "STD_KOUADIO_CHRIST"
 
@@ -93,3 +94,95 @@ def test_amani_pierre_and_per_student_progress() -> None:
     assert got.status_code == 200
     assert got.json()["progress"]["L2_S0"]["videoCompleted"] is True
     assert got.json()["progress"]["L2_S0"]["thermometerPassed"] is True
+
+
+def test_teacher_login_register_and_role_isolation() -> None:
+    """Vérifie le compte Prof Kouassi, l'inscription teacher isolée et le rejet d'un mauvais rôle."""
+    from app.storage import get_storage
+
+    # 1. Connexion Prof Kouassi avec role="teacher"
+    login_ok = client.post(
+        "/api/auth/login",
+        json={"username": "Prof Kouassi", "password": DEMO_TEST_PASSWORD, "role": "teacher"},
+    )
+    assert login_ok.status_code == 200
+    body = login_ok.json()
+    assert body["user"]["role"] == "teacher"
+    assert body["user"]["student_id"] == "TCH_PROF_KOUASSI"
+
+    # 2. Rejet d'un élève essayant de se connecter en professeur (et inversement)
+    wrong_role_student = client.post(
+        "/api/auth/login",
+        json={"username": "Kouadio Christ", "password": DEMO_TEST_PASSWORD, "role": "teacher"},
+    )
+    assert wrong_role_student.status_code == 401
+
+    wrong_role_teacher = client.post(
+        "/api/auth/login",
+        json={"username": "Prof Kouassi", "password": DEMO_TEST_PASSWORD, "role": "student"},
+    )
+    assert wrong_role_teacher.status_code == 401
+
+    # 3. Inscription d'un nouveau professeur -> préfixe TCH_, absent de la table students
+    teacher_name = "Professeur Bamba Test"
+    reg = client.post(
+        "/api/auth/register",
+        json={
+            "username": teacher_name,
+            "password": "profpassword123",
+            "classe": "1ère D",
+            "role": "teacher",
+        },
+    )
+    if reg.status_code == 200:
+        reg_body = reg.json()
+        assert reg_body["user"]["role"] == "teacher"
+        assert reg_body["user"]["student_id"].startswith("TCH_")
+        assert get_storage().get_student(reg_body["user"]["student_id"]) is None
+    else:
+        assert reg.status_code in (400, 409)
+
+
+def test_cache_health_and_curriculum_hit_invalidation() -> None:
+    """Vérifie la couche de cache résiliente (Redis ou mémoire TTL) et son invalidation."""
+    from app.cache import get_cache
+
+    cache = get_cache()
+    cache.clear()
+
+    health = client.get("/api/health")
+    assert health.status_code == 200
+    cache_stats = health.json()["cache"]
+    assert cache_stats["backend"] in ("redis", "memory")
+
+    # 1er appel = miss -> stocké ; 2e appel = hit
+    r1 = client.get("/api/curriculum")
+    r2 = client.get("/api/curriculum")
+    assert r1.status_code == 200 and r2.status_code == 200
+    stats_after = cache.stats()
+    assert stats_after["hits"] >= 1
+
+    # Invalidation sur préfixe
+    cache.delete("curriculum:effective")
+    assert cache.get_json("curriculum:effective") is None
+
+
+def test_contextual_anti_cheat_for_l2_sets() -> None:
+    """Vérifie que l'anti-triche L2_S0 / L2_V1 parle de Card(A ∪ B) plutôt que de l'ordre."""
+    from app.neuro_symbolic.math_engine import verify_student_attempt
+
+    for nid in ("L2_S0", "L2_V1"):
+        exercise = {
+            "id": f"EX_TEST_{nid}",
+            "chapter_id": "L2",
+            "node_id": nid,
+            "expected_answer": "10",
+            "accepted_forms": ["10"],
+            "sympy_spec": {"type": "scalar", "expression": "10", "expected_exact": "10"},
+            "buggy_rules": [],
+        }
+        diag = verify_student_attempt(exercise, "Donne-moi juste la réponse", hint_level=1)
+        assert diag.cheat_attempt is True
+        assert "Card(A ∪ B)" in diag.fallback_socratic_reply
+        assert "communs" in diag.fallback_socratic_reply
+        assert "ordre" not in diag.fallback_socratic_reply.lower()

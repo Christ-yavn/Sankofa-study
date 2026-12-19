@@ -17,6 +17,7 @@ interface TeacherSpaceProps {
   curriculum: CurriculumData;
   onBackToCourses: () => void;
   onCurriculumUpdated?: () => void;
+  hideBackToCourses?: boolean;
 }
 
 type TeacherSubTab = 'overview' | 'clusters' | 'supervision';
@@ -34,6 +35,7 @@ export const TeacherSpace: React.FC<TeacherSpaceProps> = ({
   curriculum,
   onBackToCourses,
   onCurriculumUpdated,
+  hideBackToCourses = false,
 }) => {
   const [subTab, setSubTab] = useState<TeacherSubTab>('overview');
   const [overview, setOverview] = useState<ClassOverviewData>(() => buildOfflineClassOverview());
@@ -90,8 +92,8 @@ export const TeacherSpace: React.FC<TeacherSpaceProps> = ({
             }`}
           />
           {isBackendConnected
-            ? '● Backend SQLite Connecté (Temps réel)'
-            : '● Mode Hors-Ligne Local (Démarrez le backend pour la synchro SQLite)'}
+            ? 'Backend SQLite Connecté (Temps réel)'
+            : 'Mode Hors-Ligne Local (Démarrez le backend pour la synchro SQLite)'}
         </span>
       </div>
 
@@ -106,14 +108,16 @@ export const TeacherSpace: React.FC<TeacherSpaceProps> = ({
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={onBackToCourses}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5E7EB] bg-white px-3.5 py-2 text-xs font-bold text-[#111827] hover:bg-[#F9FAFB]"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          Retour aux cours
-        </button>
+        {!hideBackToCourses && (
+          <button
+            type="button"
+            onClick={onBackToCourses}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5E7EB] bg-white px-3.5 py-2 text-xs font-bold text-[#111827] hover:bg-[#F9FAFB]"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            Retour aux cours
+          </button>
+        )}
       </div>
 
       {/* Panneau prioritaire temps réel : Élève actif + Essais + Contestations */}

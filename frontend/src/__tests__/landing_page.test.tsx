@@ -66,6 +66,8 @@ describe('LandingPage, AuthPage & SankofaLogo — Finition Kaggle & Néomorphiqu
     );
 
     expect(html).toContain('Bon retour');
+    expect(html).toContain('Élève');
+    expect(html).toContain('Professeur');
     expect(html).toContain("Nom d&#x27;utilisateur");
     expect(html).toContain('Mot de passe');
     expect(html).toContain('Se connecter');

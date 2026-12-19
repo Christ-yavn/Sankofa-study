@@ -58,6 +58,8 @@ class Settings:
         self.kaggle_server_url: str = os.getenv("KAGGLE_SERVER_URL", "").rstrip("/")
         self.kaggle_api_key: str = os.getenv("KAGGLE_API_KEY", "")
         self.teacher_api_key: str = os.getenv("TEACHER_API_KEY", "").strip()
+        self.redis_url: str = os.getenv("REDIS_URL", "").strip()
+        self.cache_default_ttl_sec: int = int(os.getenv("CACHE_TTL_SEC", "300"))
         self.ai_mode: str = os.getenv("AI_MODE", "AUTO").upper()
         self.kaggle_timeout_sec: float = float(os.getenv("KAGGLE_TIMEOUT_SEC", "6.0"))
         self.kill_switch_active: bool = False

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import copy
 import csv
+import hashlib
 import hmac
 import io
 import json
@@ -14,6 +15,7 @@ from fastapi import Depends, FastAPI, File, Header, HTTPException, Query, Upload
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response
 
+from app.cache import get_cache
 from app.cognitive.causal_bkt import CAUSAL_PREREQS, compute_node_state, update_causal_bkt
 from app.cognitive.lesson_pdf import generate_lesson_official_pdf
 from app.cognitive.class_clustering import (
@@ -192,17 +194,24 @@ def api_health() -> dict[str, Any]:
         "kaggle_enabled": settings.is_kaggle_enabled,
         "synthetic_students_loaded": len(storage.get_synthetic_class_80()),
         "active_students_loaded": len(storage.get_active_students()),
+        "cache": get_cache().stats(),
     }
 
 
 @app.get("/api/curriculum")
 def get_curriculum() -> dict[str, Any]:
+    cache = get_cache()
+    cached = cache.get_json("curriculum:effective")
+    if isinstance(cached, dict):
+        return cached
     storage = get_storage()
     effective_curriculum, overrides = _build_effective_curriculum(storage)
-    return {
+    payload = {
         **effective_curriculum,
         "active_teacher_overrides": overrides,
     }
+    cache.set_json("curriculum:effective", payload, ttl_sec=300)
+    return payload
 
 
 
@@ -289,6 +298,7 @@ def submit_thermometer(student_id: str, req: ThermometerRequest) -> dict[str, An
         entity_id=req.node_id,
         payload={"student_id": student_id, "is_correct": is_correct, "response_time_sec": req.response_time_sec},
     )
+    get_cache().delete_prefix("teacher:")
 
     return {
         "node_id": req.node_id,
@@ -353,6 +363,7 @@ def submit_attempt(req: AttemptRequest) -> AttemptResponse:
             "ai_source": ai_source,
         },
     )
+    get_cache().delete_prefix("teacher:")
 
     return AttemptResponse(
         student_id=req.student_id,
@@ -394,6 +405,7 @@ def submit_protege(req: ProtegeRequest) -> ProtegeResponse:
             "badge_awarded": res.badge_awarded,
         },
     )
+    get_cache().delete_prefix("teacher:")
     return res
 
 
@@ -408,6 +420,7 @@ def submit_contestation(req: ContestRequest) -> dict[str, Any]:
         reason_fr=req.reason_fr,
         requested_action=req.requested_action,
     )
+    get_cache().delete_prefix("teacher:")
     return {
         "contestation_id": cid,
         "student_id": req.student_id,
@@ -452,8 +465,16 @@ def multimodal_tts_voices() -> dict[str, Any]:
 
 @app.post("/api/multimodal/tts/synced")
 async def multimodal_tts_synced(req: TTSProxyRequest) -> JSONResponse:
+    cache = get_cache()
+    cache_key = "tts:synced:" + hashlib.sha256(
+        f"{req.voice}|{req.rate}|{req.text}".encode("utf-8")
+    ).hexdigest()
+    cached = cache.get_json(cache_key)
+    if isinstance(cached, dict):
+        return JSONResponse(status_code=200, content=cached)
     result = await synthesize_synced_tts(req.text, voice_key=req.voice, rate=req.rate)
     if result is not None:
+        cache.set_json(cache_key, result, ttl_sec=3600)
         return JSONResponse(status_code=200, content=result)
     return JSONResponse(
         status_code=200,
@@ -477,12 +498,20 @@ def multimodal_tts(req: TTSProxyRequest) -> Response:
 
 @app.post("/api/sync/events")
 def sync_events(req: SyncEventsRequest) -> dict[str, Any]:
-    return merge_crdt_events(get_storage(), req.events)
+    res = merge_crdt_events(get_storage(), req.events)
+    get_cache().delete("curriculum:effective")
+    get_cache().delete_prefix("teacher:")
+    return res
 
 
 @app.get("/api/teacher/live-activity", dependencies=[Depends(verify_teacher_api_key)])
 def teacher_live_activity(student_id: str | None = Query(default=None)) -> dict[str, Any]:
     """Suivi temps réel des élèves actifs, de leurs essais TD et des contestations en SQLite."""
+    cache = get_cache()
+    if student_id is None:
+        cached = cache.get_json("teacher:live_activity")
+        if isinstance(cached, dict):
+            return cached
     storage = get_storage()
     active_raw = storage.get_active_students()
     active_students = []
@@ -510,13 +539,16 @@ def teacher_live_activity(student_id: str | None = Query(default=None)) -> dict[
     contestations = storage.get_contestations(student_id=student_id)
     pending_count = sum(1 for c in contestations if c.get("status") == "RECORDED_FOR_TEACHER")
 
-    return {
+    payload = {
         "active_students": active_students,
         "recent_attempts": recent_attempts,
         "contestations": contestations,
         "pending_contestations_count": pending_count,
         "active_overrides_count": len(storage.get_all_overrides()),
     }
+    if student_id is None:
+        cache.set_json("teacher:live_activity", payload, ttl_sec=5)
+    return payload
 
 
 @app.post("/api/teacher/contestations/{contestation_id}/resolve", dependencies=[Depends(verify_teacher_api_key)])
@@ -533,6 +565,7 @@ def resolve_student_contestation(
         raise HTTPException(
             status_code=404, detail=f"Contestation introuvable : {contestation_id}"
         )
+    get_cache().delete_prefix("teacher:")
     return {"status": "ok", "contestation": updated}
 
 
@@ -544,11 +577,16 @@ def create_teacher_student(req: CreateStudentRequest) -> dict[str, Any]:
         classe=req.classe,
         zone=req.zone,
     )
+    get_cache().delete_prefix("teacher:")
     return {"status": "ok", "student": created}
 
 
 @app.get("/api/teacher/class-overview", dependencies=[Depends(verify_teacher_api_key)])
 def teacher_class_overview() -> dict[str, Any]:
+    cache = get_cache()
+    cached = cache.get_json("teacher:class_overview")
+    if isinstance(cached, dict):
+        return cached
     storage = get_storage()
     students = storage.get_synthetic_class_80()
     active_students = storage.get_active_students()
@@ -573,6 +611,7 @@ def teacher_class_overview() -> dict[str, Any]:
     overview["pending_contestations_count"] = sum(
         1 for c in contestations if c.get("status") == "RECORDED_FOR_TEACHER"
     )
+    cache.set_json("teacher:class_overview", overview, ttl_sec=30)
     return overview
 
 
@@ -620,6 +659,8 @@ def teacher_override(req: TeacherOverrideRequest) -> dict[str, Any]:
         },
     )
     res = merge_crdt_events(get_storage(), [ev])
+    get_cache().delete("curriculum:effective")
+    get_cache().delete_prefix("teacher:")
     return {"status": "ok", "event_id": ev.event_id, "merge_result": res}
 
 
@@ -666,6 +707,8 @@ def simulate_conflict() -> dict[str, Any]:
         },
     )
     merge_res = merge_crdt_events(storage, [ev_ai, ev_teacher])
+    get_cache().delete("curriculum:effective")
+    get_cache().delete_prefix("teacher:")
     overrides = [o for o in storage.get_all_overrides() if o["entity_id"] == entity_id]
     return {
         "scenario": "CRDT_CONFLICT_AI_20_VS_TEACHER_15",
@@ -758,15 +801,25 @@ def auth_register(req: AuthRegisterRequest) -> dict[str, Any]:
     )
     if err or not res:
         raise HTTPException(status_code=400, detail=err or "Impossible de créer ce compte.")
+    get_cache().delete_prefix("teacher:")
     return {"status": "ok", **res}
 
 
 @app.post("/api/auth/login")
 def auth_login(req: AuthLoginRequest) -> dict[str, Any]:
     storage = get_storage()
-    res = storage.authenticate_user(username=req.username, password=req.password)
+    res = storage.authenticate_user(
+        username=req.username,
+        password=req.password,
+        expected_role=req.role,
+    )
     if not res:
-        raise HTTPException(status_code=401, detail="Nom d'utilisateur ou mot de passe incorrect.")
+        detail = (
+            "Identifiants incorrects pour ce rôle. Vérifiez le choix Élève / Professeur."
+            if req.role
+            else "Nom d'utilisateur ou mot de passe incorrect."
+        )
+        raise HTTPException(status_code=401, detail=detail)
     return {"status": "ok", **res}
 
 

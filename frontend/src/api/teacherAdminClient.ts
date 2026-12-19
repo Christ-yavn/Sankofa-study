@@ -115,7 +115,7 @@ const CLUSTER_META: Array<[string, string]> = [
   ],
 ];
 
-async function fetchWithTimeout(url: string, init: RequestInit, timeoutMs = 4000): Promise<Response> {
+async function fetchWithTimeout(url: string, init: RequestInit, timeoutMs = 15000): Promise<Response> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -213,7 +213,7 @@ export function buildOfflineClassOverview(): ClassOverviewData {
 
 export async function fetchClassOverviewResilient(): Promise<ClassOverviewData> {
   try {
-    const res = await fetchWithTimeout(`${API_BASE}/api/teacher/class-overview`, { method: 'GET' }, 3500);
+    const res = await fetchWithTimeout(`${API_BASE}/api/teacher/class-overview`, { method: 'GET' }, 15000);
     if (res.ok) {
       const data = (await res.json()) as Omit<ClassOverviewData, 'source'>;
       return { ...data, source: 'backend' };
@@ -226,7 +226,7 @@ export async function fetchClassOverviewResilient(): Promise<ClassOverviewData> 
 
 export async function fetchLiveActivityResilient(): Promise<LiveActivityData> {
   try {
-    const res = await fetchWithTimeout(`${API_BASE}/api/teacher/live-activity`, { method: 'GET' }, 3500);
+    const res = await fetchWithTimeout(`${API_BASE}/api/teacher/live-activity`, { method: 'GET' }, 15000);
     if (res.ok) {
       const data = (await res.json()) as Omit<LiveActivityData, 'source'>;
       return { ...data, source: 'backend' };
@@ -260,7 +260,7 @@ export async function resolveContestationResilient(
           teacher_reply_fr: teacherReplyFr,
         }),
       },
-      4000
+      15000
     );
     if (res.ok) return { ok: true, offline: false };
   } catch {
@@ -282,7 +282,7 @@ export async function createTeacherStudentResilient(
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ student_id: studentId, classe, zone }),
       },
-      4000
+      15000
     );
     if (res.ok) {
       const data = (await res.json()) as { student?: { student_id: string } };
@@ -296,7 +296,7 @@ export async function createTeacherStudentResilient(
 
 export async function downloadTeacherWorksheetsPdf(): Promise<boolean> {
   try {
-    const res = await fetchWithTimeout(`${API_BASE}/api/teacher/worksheets/pdf`, { method: 'GET' }, 6000);
+    const res = await fetchWithTimeout(`${API_BASE}/api/teacher/worksheets/pdf`, { method: 'GET' }, 15000);
     if (res.ok && (res.headers.get('content-type') || '').includes('application/pdf')) {
       const blob = await res.blob();
       const url = URL.createObjectURL(blob);
@@ -342,7 +342,7 @@ export async function submitTeacherOverrideResilient(
           lamport_ts: Math.floor(Date.now() / 1000) % 100000,
         }),
       },
-      4000
+      15000
     );
     if (res.ok) return { ok: true, offline: false };
   } catch {
@@ -363,7 +363,7 @@ export async function toggleKillSwitchResilient(
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ enabled, reason }),
       },
-      3000
+      15000
     );
     if (res.ok) {
       const data = (await res.json()) as {
@@ -395,7 +395,7 @@ export interface ConflictSimulationResult {
 
 export async function simulateCrdtConflictResilient(): Promise<ConflictSimulationResult> {
   try {
-    const res = await fetchWithTimeout(`${API_BASE}/api/admin/simulate-conflict`, { method: 'POST' }, 4000);
+    const res = await fetchWithTimeout(`${API_BASE}/api/admin/simulate-conflict`, { method: 'POST' }, 15000);
     if (res.ok) {
       const data = (await res.json()) as {
         scenario: string;
@@ -476,7 +476,7 @@ export async function syncPendingEventsResilient(): Promise<{
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ events: pending }),
       },
-      4500
+      15000
     );
     if (res.ok) {
       await Promise.all(
@@ -495,7 +495,7 @@ export async function exportAllDataResilient(format: 'jsonld' | 'csv'): Promise<
     const res = await fetchWithTimeout(
       `${API_BASE}/api/admin/export?format=${format}`,
       { method: 'GET' },
-      5000
+      15000
     );
     if (res.ok) {
       const blob = await res.blob();
